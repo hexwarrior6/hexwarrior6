@@ -298,6 +298,21 @@ function wrapText(s, perLine, maxLines) {
   return lines;
 }
 
+// 24×24 line icons (stroke 2, drawn at 12px) for the fun-facts rows.
+const FACT_ICONS = {
+  "Peak hour": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  "Night owl · 22–04": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+  "Busiest weekday": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  "Weekend share": '<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 18h16M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M6 18v2M18 18v2"/>',
+  "Best day": '<path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8.5 20h7"/>',
+  "Lines changed": '<path d="M12 4v8M8 8h8M8 18h8"/>',
+  "Typical commit": '<circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/>',
+  "Home base": '<path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+  "Contributed to": '<circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8v8M18 10.5c0 4-6 3-12 6"/>',
+  "Stars given": '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/>',
+  "On GitHub since": '<path d="M4 20V5M4 5h13l-2.5 4L17 13H4"/>',
+};
+
 // Fixed Hex6 wordmark outlines (from Hex6VI assets/marks), drawn at the given height.
 function wordmark(x, y, h, letters, six) {
   const s = h / 300;
@@ -436,7 +451,9 @@ function render(d, t, updated) {
   const rTop = 202, rStep = (BODY - 32 - rTop) / (rows.length - 1);
   rows.forEach((f, i) => {
     const y = rTop + i * rStep;
-    text(FX, y, esc(f.label), { size: 11 });
+    const icon = FACT_ICONS[f.label];
+    if (icon) o.push(`<g transform="translate(${FX} ${y - 10}) scale(0.5)" fill="none" stroke="${t.faint}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`);
+    text(FX + (icon ? 19 : 0), y, esc(f.label), { size: 11 });
     const v = f.raw ? f.value.replace("ADD", t.accent) : esc(clip(f.value, 12, FR - FX - 96));
     text(FR, y, v, { size: 12, weight: 600, fill: t.text, anchor: "end", extra: num });
   });
@@ -452,7 +469,7 @@ function render(d, t, updated) {
     const chip = `AI TAKE #${ins.take || 1}`;
     const chipW = chip.length * 6.0 + 22;
     o.push(`<rect x="${P}.5" y="${y1 - 10.5}" width="${chipW}" height="15" rx="7.5" fill="none" stroke="${t.accent}"/>`);
-    o.push(`<path d="M${P + 9} ${y1 - 6.5} l1.3 2.7 l2.7 1.3 l-2.7 1.3 l-1.3 2.7 l-1.3 -2.7 l-2.7 -1.3 l2.7 -1.3 z" fill="${t.accent}"/>`);
+    o.push(`<path d="M${P + 9} ${y1 - 7.3} l1.3 2.7 l2.7 1.3 l-2.7 1.3 l-1.3 2.7 l-1.3 -2.7 l-2.7 -1.3 l2.7 -1.3 z" fill="${t.accent}"/>`);
     text(P + 16, y1, chip, { size: 9.5, weight: 600, fill: t.accent, extra: `${mono} letter-spacing="0.4"` });
 
     // Meta: model + when it was rewritten.
