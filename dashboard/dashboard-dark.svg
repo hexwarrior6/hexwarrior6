@@ -15,7 +15,7 @@
 <line x1="302" y1="66" x2="302" y2="458" stroke="#1E262C"/>
 <line x1="580" y1="66" x2="580" y2="458" stroke="#1E262C"/>
 <text x="22" y="76" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Contributions in the past year</text>
-<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,241</text>
+<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,242</text>
 <text x="22" y="136" font-size="11" font-weight="400" fill="#5B6670" text-anchor="start" >124 active days</text>
 <text x="290" y="84" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="end" >Current streak</text>
 <text x="290" y="102" font-size="16.5" font-weight="400" fill="#F7F5EF" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">2<tspan font-size="11" font-family="system-ui, sans-serif" fill="#5B6670"> d</tspan></text>
@@ -23,13 +23,13 @@
 <text x="290" y="136" font-size="16.5" font-weight="400" fill="#F7F5EF" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">19<tspan font-size="11" font-family="system-ui, sans-serif" fill="#5B6670"> d</tspan></text>
 <line x1="22" y1="154" x2="290" y2="154" stroke="#1E262C"/>
 <text x="22" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Commits</text>
-<text x="22" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">725</text>
+<text x="22" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,074</text>
 <line x1="111.33333333333333" y1="165" x2="111.33333333333333" y2="196" stroke="#1E262C"/>
 <text x="123.33333333333333" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Pull requests</text>
-<text x="123.33333333333333" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">95</text>
+<text x="123.33333333333333" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">122</text>
 <line x1="200.66666666666666" y1="165" x2="200.66666666666666" y2="196" stroke="#1E262C"/>
 <text x="212.66666666666666" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Issues</text>
-<text x="212.66666666666666" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">3</text>
+<text x="212.66666666666666" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">4</text>
 <text x="22" y="222" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Stars earned</text>
 <text x="22" y="242" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">40</text>
 <line x1="111.33333333333333" y1="211" x2="111.33333333333333" y2="242" stroke="#1E262C"/>
@@ -62,7 +62,7 @@
 <text x="235.63" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >O</text>
 <rect x="249.50" y="302.91" width="17.75" height="37.09" rx="2" fill="#2A333B"><title>2026-11: 224</title></rect>
 <text x="258.38" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >N</text>
-<rect x="272.25" y="296.79" width="17.75" height="43.21" rx="2" fill="#FF6A2B"><title>2026-12: 261</title></rect>
+<rect x="272.25" y="296.62" width="17.75" height="43.38" rx="2" fill="#FF6A2B"><title>2026-12: 262</title></rect>
 <text x="281.13" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >D</text>
 <line x1="22" y1="374" x2="290" y2="374" stroke="#1E262C"/>
 <text x="22" y="396" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Top languages · public repos</text>
@@ -114,31 +114,31 @@
 <text x="568" y="419" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 3</text>
 <text x="314" y="435" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >1 merged PR</text>
 <text x="592" y="76" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Commit clock</text>
-<text x="818" y="76" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >710 commits</text>
-<rect x="592.00" y="101.69" width="7.50" height="20.31" rx="1.5" fill="#2A333B"><title>0:00 · 43</title></rect>
-<rect x="601.50" y="94.61" width="7.50" height="27.39" rx="1.5" fill="#2A333B"><title>1:00 · 58</title></rect>
-<rect x="611.00" y="97.92" width="7.50" height="24.08" rx="1.5" fill="#2A333B"><title>2:00 · 51</title></rect>
-<rect x="620.50" y="104.53" width="7.50" height="17.47" rx="1.5" fill="#2A333B"><title>3:00 · 37</title></rect>
-<rect x="630.00" y="101.22" width="7.50" height="20.78" rx="1.5" fill="#2A333B"><title>4:00 · 44</title></rect>
-<rect x="639.50" y="112.56" width="7.50" height="9.44" rx="1.5" fill="#2A333B"><title>5:00 · 20</title></rect>
-<rect x="649.00" y="116.33" width="7.50" height="5.67" rx="1.5" fill="#2A333B"><title>6:00 · 12</title></rect>
-<rect x="658.50" y="120.00" width="7.50" height="2.00" rx="1.5" fill="#2A333B"><title>7:00 · 4</title></rect>
-<rect x="668.00" y="120.00" width="7.50" height="2.00" rx="1.5" fill="#2A333B"><title>8:00 · 4</title></rect>
-<rect x="677.50" y="118.22" width="7.50" height="3.78" rx="1.5" fill="#2A333B"><title>9:00 · 8</title></rect>
-<rect x="687.00" y="115.39" width="7.50" height="6.61" rx="1.5" fill="#2A333B"><title>10:00 · 14</title></rect>
-<rect x="696.50" y="115.86" width="7.50" height="6.14" rx="1.5" fill="#2A333B"><title>11:00 · 13</title></rect>
-<rect x="706.00" y="116.81" width="7.50" height="5.19" rx="1.5" fill="#2A333B"><title>12:00 · 11</title></rect>
-<rect x="715.50" y="113.97" width="7.50" height="8.03" rx="1.5" fill="#2A333B"><title>13:00 · 17</title></rect>
-<rect x="725.00" y="105.47" width="7.50" height="16.53" rx="1.5" fill="#2A333B"><title>14:00 · 35</title></rect>
-<rect x="734.50" y="108.78" width="7.50" height="13.22" rx="1.5" fill="#2A333B"><title>15:00 · 28</title></rect>
-<rect x="744.00" y="108.31" width="7.50" height="13.69" rx="1.5" fill="#2A333B"><title>16:00 · 29</title></rect>
-<rect x="753.50" y="108.31" width="7.50" height="13.69" rx="1.5" fill="#2A333B"><title>17:00 · 29</title></rect>
-<rect x="763.00" y="110.19" width="7.50" height="11.81" rx="1.5" fill="#2A333B"><title>18:00 · 25</title></rect>
-<rect x="772.50" y="88.00" width="7.50" height="34.00" rx="1.5" fill="#FF6A2B"><title>19:00 · 72</title></rect>
-<rect x="782.00" y="94.61" width="7.50" height="27.39" rx="1.5" fill="#2A333B"><title>20:00 · 58</title></rect>
-<rect x="791.50" y="105.94" width="7.50" height="16.06" rx="1.5" fill="#2A333B"><title>21:00 · 34</title></rect>
-<rect x="801.00" y="110.67" width="7.50" height="11.33" rx="1.5" fill="#2A333B"><title>22:00 · 24</title></rect>
-<rect x="810.50" y="103.11" width="7.50" height="18.89" rx="1.5" fill="#2A333B"><title>23:00 · 40</title></rect>
+<text x="818" y="76" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >1,051 commits</text>
+<rect x="592.00" y="93.08" width="7.50" height="28.92" rx="1.5" fill="#2A333B"><title>0:00 · 74</title></rect>
+<rect x="601.50" y="88.00" width="7.50" height="34.00" rx="1.5" fill="#FF6A2B"><title>1:00 · 87</title></rect>
+<rect x="611.00" y="90.74" width="7.50" height="31.26" rx="1.5" fill="#2A333B"><title>2:00 · 80</title></rect>
+<rect x="620.50" y="99.33" width="7.50" height="22.67" rx="1.5" fill="#2A333B"><title>3:00 · 58</title></rect>
+<rect x="630.00" y="98.55" width="7.50" height="23.45" rx="1.5" fill="#2A333B"><title>4:00 · 60</title></rect>
+<rect x="639.50" y="109.10" width="7.50" height="12.90" rx="1.5" fill="#2A333B"><title>5:00 · 33</title></rect>
+<rect x="649.00" y="111.45" width="7.50" height="10.55" rx="1.5" fill="#2A333B"><title>6:00 · 27</title></rect>
+<rect x="658.50" y="116.14" width="7.50" height="5.86" rx="1.5" fill="#2A333B"><title>7:00 · 15</title></rect>
+<rect x="668.00" y="118.87" width="7.50" height="3.13" rx="1.5" fill="#2A333B"><title>8:00 · 8</title></rect>
+<rect x="677.50" y="116.92" width="7.50" height="5.08" rx="1.5" fill="#2A333B"><title>9:00 · 13</title></rect>
+<rect x="687.00" y="116.53" width="7.50" height="5.47" rx="1.5" fill="#2A333B"><title>10:00 · 14</title></rect>
+<rect x="696.50" y="114.18" width="7.50" height="7.82" rx="1.5" fill="#2A333B"><title>11:00 · 20</title></rect>
+<rect x="706.00" y="115.36" width="7.50" height="6.64" rx="1.5" fill="#2A333B"><title>12:00 · 17</title></rect>
+<rect x="715.50" y="113.40" width="7.50" height="8.60" rx="1.5" fill="#2A333B"><title>13:00 · 22</title></rect>
+<rect x="725.00" y="99.72" width="7.50" height="22.28" rx="1.5" fill="#2A333B"><title>14:00 · 57</title></rect>
+<rect x="734.50" y="104.80" width="7.50" height="17.20" rx="1.5" fill="#2A333B"><title>15:00 · 44</title></rect>
+<rect x="744.00" y="108.32" width="7.50" height="13.68" rx="1.5" fill="#2A333B"><title>16:00 · 35</title></rect>
+<rect x="753.50" y="103.63" width="7.50" height="18.37" rx="1.5" fill="#2A333B"><title>17:00 · 47</title></rect>
+<rect x="763.00" y="107.54" width="7.50" height="14.46" rx="1.5" fill="#2A333B"><title>18:00 · 37</title></rect>
+<rect x="772.50" y="88.39" width="7.50" height="33.61" rx="1.5" fill="#2A333B"><title>19:00 · 86</title></rect>
+<rect x="782.00" y="94.25" width="7.50" height="27.75" rx="1.5" fill="#2A333B"><title>20:00 · 71</title></rect>
+<rect x="791.50" y="105.98" width="7.50" height="16.02" rx="1.5" fill="#2A333B"><title>21:00 · 41</title></rect>
+<rect x="801.00" y="103.24" width="7.50" height="18.76" rx="1.5" fill="#2A333B"><title>22:00 · 48</title></rect>
+<rect x="810.50" y="99.72" width="7.50" height="22.28" rx="1.5" fill="#2A333B"><title>23:00 · 57</title></rect>
 <text x="592.00" y="135" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="start" >00</text>
 <text x="649.00" y="135" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="start" >06</text>
 <text x="706.00" y="135" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="start" >12</text>
@@ -148,10 +148,10 @@
 <text x="592" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Fun facts</text>
 <g transform="translate(591 191) scale(0.5833)" fill="none" stroke="#5B6670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
 <text x="609" y="202" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Peak hour</text>
-<text x="818" y="202" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">19:00</text>
+<text x="818" y="202" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">01:00</text>
 <g transform="translate(591 218.33333333333334) scale(0.5833)" fill="none" stroke="#5B6670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></g>
 <text x="609" y="229.33333333333334" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Night owl · 22–04</text>
-<text x="818" y="229.33333333333334" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">36%</text>
+<text x="818" y="229.33333333333334" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">38%</text>
 <g transform="translate(591 245.66666666666669) scale(0.5833)" fill="none" stroke="#5B6670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g>
 <text x="609" y="256.6666666666667" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Busiest weekday</text>
 <text x="818" y="256.6666666666667" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">Friday</text>
@@ -163,10 +163,10 @@
 <text x="818" y="311.3333333333333" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">87 · Dec 5</text>
 <g transform="translate(591 327.66666666666663) scale(0.5833)" fill="none" stroke="#5B6670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8M8 8h8M8 18h8"/></g>
 <text x="609" y="338.66666666666663" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Lines changed</text>
-<text x="818" y="338.66666666666663" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B">+403k</tspan> −59.9k</text>
+<text x="818" y="338.66666666666663" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B">+1010k</tspan> −362k</text>
 <g transform="translate(591 355) scale(0.5833)" fill="none" stroke="#5B6670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/></g>
 <text x="609" y="366" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Typical commit</text>
-<text x="818" y="366" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">132 lines</text>
+<text x="818" y="366" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">137 lines</text>
 <g transform="translate(591 382.3333333333333) scale(0.5833)" fill="none" stroke="#5B6670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></g>
 <text x="609" y="393.3333333333333" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Home base</text>
 <text x="818" y="393.3333333333333" font-size="12" font-weight="600" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums">mailingo</text>
@@ -179,12 +179,12 @@
 <line x1="22" y1="472" x2="818" y2="472" stroke="#1E262C"/>
 <rect x="22.5" y="482.5" width="82" height="15" rx="7.5" fill="none" stroke="#FF6A2B"/>
 <path d="M31 485.7 l1.3 2.7 l2.7 1.3 l-2.7 1.3 l-1.3 2.7 l-1.3 -2.7 l-2.7 -1.3 l2.7 -1.3 z" fill="#FF6A2B"/>
-<text x="38" y="493" font-size="9.5" font-weight="600" fill="#FF6A2B" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.4">AI TAKE #1</text>
-<text x="114" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >written by nemotron-3-ultra from your latest commits · rewrites itself on new activity</text>
-<text x="818" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="end" style="font-variant-numeric: tabular-nums">2026-12-18 06:01</text>
-<clipPath id="type0"><rect x="22" y="502" width="816" height="18"><animate attributeName="width" dur="4.87s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.0821;0.0883;0.0945;0.1006;0.1068;0.1129;0.1191;0.1253;0.1314;0.1376;0.1437;0.1499;0.1561;0.1622;0.1684;0.1745;0.1807;0.1869;0.1930;0.1992;0.2053;0.2115;0.2177;0.2238;0.2300;0.2361;0.2423;0.2485;0.2546;0.2608;0.2669;0.2731;0.2793;0.2854;0.2916;0.2977;0.3039;0.3101;0.3162;0.3224;0.3285;0.3347;0.3409;0.3470;0.3532;0.3593;0.3655;0.3717;0.3778;0.3840;0.3901;0.3963;0.4025;0.4086;0.4148;0.4209;0.4271;0.4333;0.4394;0.4456;0.4517;0.4579;0.4641;0.4702;0.4764;0.4825;0.4887;0.4949;0.5010;0.5072;0.5133;0.5195;0.5257;0.5318;0.5380;0.5441;0.5503;0.5565;0.5626;0.5688;0.5749;0.5811;0.5873;0.5934;0.5996;0.6057;0.6119;0.6181;0.6242;0.6304;0.6366;0.6427;0.6489;0.6550;0.6612;0.6674;0.6735;0.6797;0.6858;0.6920;0.6982;0.7043;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;698.4;705.6;712.8;720.0;816.0;816.0"/></rect></clipPath>
-<text x="22" y="515" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type0)"><tspan fill="#FF6A2B">› </tspan>Wrote an AI caption generator for their own dashboard at dawn, swapped hand-rolled UI for Cut Frost</text>
-<clipPath id="type1"><rect x="22" y="521" width="816" height="18"><animate attributeName="width" dur="4.87s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.7043;0.7105;0.7166;0.7228;0.7290;0.7351;0.7413;0.7474;0.7536;0.7598;0.7659;0.7721;0.7782;0.7844;0.7906;0.7967;0.8029;0.8090;0.8152;0.8214;0.8275;0.8337;0.8398;0.8460;0.8522;0.8583;0.8645;0.8706;0.8768;0.8830;0.8891;0.8953;0.9014;0.9076;0.9138;0.9199;0.9261;0.9322;0.9384;0.9446;0.9507;0.9569;0.9630;0.9692;0.9754;0.9815;0.9877;0.9938;1.0000;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;816.0;816.0"/></rect></clipPath>
-<text x="22" y="534" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type1)">  in danmu-deck, and coded privately until 3 AM.</text>
-<rect x="370.6" y="524" width="6.5" height="12" fill="#FF6A2B" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="4.87s" repeatCount="indefinite"/></rect>
+<text x="38" y="493" font-size="9.5" font-weight="600" fill="#FF6A2B" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.4">AI TAKE #2</text>
+<text x="114" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >horoscope mode · written by nemotron-3-ultra from your latest commits · rewrites itself on new activity</text>
+<text x="818" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="end" style="font-variant-numeric: tabular-nums">2026-12-18 06:15</text>
+<clipPath id="type0"><rect x="22" y="502" width="816" height="18"><animate attributeName="width" dur="3.64s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.1099;0.1181;0.1264;0.1346;0.1429;0.1511;0.1593;0.1676;0.1758;0.1841;0.1923;0.2005;0.2088;0.2170;0.2253;0.2335;0.2418;0.2500;0.2582;0.2665;0.2747;0.2830;0.2912;0.2995;0.3077;0.3159;0.3242;0.3324;0.3407;0.3489;0.3571;0.3654;0.3736;0.3819;0.3901;0.3984;0.4066;0.4148;0.4231;0.4313;0.4396;0.4478;0.4560;0.4643;0.4725;0.4808;0.4890;0.4973;0.5055;0.5137;0.5220;0.5302;0.5385;0.5467;0.5549;0.5632;0.5714;0.5797;0.5879;0.5962;0.6044;0.6126;0.6209;0.6291;0.6374;0.6456;0.6538;0.6621;0.6703;0.6786;0.6868;0.6951;0.7033;0.7115;0.7198;0.7280;0.7363;0.7445;0.7527;0.7610;0.7692;0.7775;0.7857;0.7940;0.8022;0.8104;0.8187;0.8269;0.8352;0.8434;0.8516;0.8599;0.8681;0.8764;0.8846;0.8929;0.9011;0.9093;0.9176;0.9258;0.9341;0.9423;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;698.4;705.6;712.8;720.0;816.0;816.0"/></rect></clipPath>
+<text x="22" y="515" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type0)"><tspan fill="#FF6A2B">› </tspan>hexwarrior6/hexwarrior6 at 5:34 AM: the stars confirm you&#39;d rather generate your own dashboard than</text>
+<clipPath id="type1"><rect x="22" y="521" width="816" height="18"><animate attributeName="width" dur="3.64s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.9423;0.9505;0.9588;0.9670;0.9753;0.9835;0.9918;1.0000;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;816.0;816.0"/></rect></clipPath>
+<text x="22" y="534" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type1)">  sleep</text>
+<rect x="75.4" y="524" width="6.5" height="12" fill="#FF6A2B" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="3.64s" repeatCount="indefinite"/></rect>
 </svg>

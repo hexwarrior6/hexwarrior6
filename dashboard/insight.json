@@ -1,7 +1,8 @@
 {
-  "fingerprint": "da459dbe4a0c2569",
-  "text": "Wrote an AI caption generator for their own dashboard at dawn, swapped hand-rolled UI for Cut Frost in danmu-deck, and coded privately until 3 AM.",
+  "fingerprint": "b07f4d6c57c99b9c",
+  "text": "hexwarrior6/hexwarrior6 at 5:34 AM: the stars confirm you'd rather generate your own dashboard than sleep",
+  "voice": "horoscope",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "generatedAt": "2026-12-17T22:01:33.176Z",
-  "take": 1
+  "generatedAt": "2026-12-17T22:15:26.035Z",
+  "take": 2
 }
