@@ -5,6 +5,9 @@
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
+// Hex6 Sans Regular (4 KB woff2), embedded so it renders inside <img>. Regular weight only; never faux-bold it.
+const HEX6_SANS = (await readFile(new URL("../assets/fonts/Hex6Sans-Regular.woff2", import.meta.url))).toString("base64");
+
 const LOGIN = process.argv[2] || process.env.DASHBOARD_USER || "hexwarrior6";
 const TOKEN = process.env.GITHUB_TOKEN;
 const TZ = process.env.DASHBOARD_TZ || "Asia/Shanghai";
@@ -298,7 +301,7 @@ function wrapText(s, perLine, maxLines) {
   return lines;
 }
 
-// 24×24 line icons (stroke 2, drawn at 12px) for the fun-facts rows.
+// 24×24 line icons (stroke 2, drawn at 14px) for the fun-facts rows.
 const FACT_ICONS = {
   "Peak hour": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   "Night owl · 22–04": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
@@ -335,12 +338,14 @@ function render(d, t, updated) {
   const FX = 592, FR = W - P;                   // column C: fun facts
   const font = `font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"`;
   const num = `style="font-variant-numeric: tabular-nums"`;
+  const brand = `font-family="'Hex6 Sans', system-ui, sans-serif"`;
   const o = [];
   const hline = (x1, x2, y) => o.push(`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${t.line}"/>`);
   const text = (x, y, s, { size = 11, fill = t.muted, anchor = "start", weight = 400, extra = "" } = {}) =>
     o.push(`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" ${extra}>${s}</text>`);
 
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ${font} role="img" aria-label="${esc(d.login)} GitHub dashboard">`);
+  o.push(`<defs><style>@font-face{font-family:"Hex6 Sans";src:url(data:font/woff2;base64,${HEX6_SANS}) format("woff2");font-weight:400}</style></defs>`);
   o.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" fill="${t.bg}" stroke="${t.line}"/>`);
 
   // Header.
@@ -352,12 +357,12 @@ function render(d, t, updated) {
 
   // ── Left column ──
   text(LX, 76, "Contributions in the past year");
-  text(LX - 2, 116, fmt(d.contributions), { size: 40, weight: 600, fill: t.accent, extra: num });
+  text(LX - 2, 118, fmt(d.contributions), { size: 46, fill: t.accent, extra: brand });
   text(LX, 136, `${d.activeDays} active days`, { fill: t.faint });
   [["Current streak", d.streak], ["Longest streak", d.longest]].forEach(([k, v], i) => {
     const y = 84 + i * 34;
     text(LR, y, k, { anchor: "end" });
-    text(LR, y + 18, `${v}<tspan font-size="11" font-weight="400" fill="${t.faint}"> d</tspan>`, { size: 16, weight: 600, fill: t.text, anchor: "end", extra: num });
+    text(LR, y + 18, `${v}<tspan font-size="11" font-family="system-ui, sans-serif" fill="${t.faint}"> d</tspan>`, { size: 16.5, fill: t.text, anchor: "end", extra: brand });
   });
   hline(LX, LR, 154);
 
@@ -367,7 +372,7 @@ function render(d, t, updated) {
     const x = LX + col * cw + (col ? 12 : 0), y = 176 + row * 46;
     if (col) o.push(`<line x1="${LX + col * cw}" y1="${y - 11}" x2="${LX + col * cw}" y2="${y + 20}" stroke="${t.line}"/>`);
     text(x, y, esc(s.label));
-    text(x, y + 20, fmt(s.value), { size: 18, weight: 600, fill: t.text, extra: num });
+    text(x, y + 20, fmt(s.value), { size: 18.5, fill: t.text, extra: brand });
   });
   hline(LX, LR, 256);
 
@@ -452,8 +457,8 @@ function render(d, t, updated) {
   rows.forEach((f, i) => {
     const y = rTop + i * rStep;
     const icon = FACT_ICONS[f.label];
-    if (icon) o.push(`<g transform="translate(${FX} ${y - 10}) scale(0.5)" fill="none" stroke="${t.faint}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`);
-    text(FX + (icon ? 19 : 0), y, esc(f.label), { size: 11 });
+    if (icon) o.push(`<g transform="translate(${FX - 1} ${y - 11}) scale(${(14 / 24).toFixed(4)})" fill="none" stroke="${t.faint}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`);
+    text(FX + (icon ? 17 : 0), y, esc(f.label), { size: 11 });
     const v = f.raw ? f.value.replace("ADD", t.accent) : esc(clip(f.value, 12, FR - FX - 96));
     text(FR, y, v, { size: 12, weight: 600, fill: t.text, anchor: "end", extra: num });
   });
@@ -478,7 +483,7 @@ function render(d, t, updated) {
       ? new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
           .format(new Date(ins.generatedAt)).replace(",", "")
       : "";
-    text(P + chipW + 10, y1, `written by ${esc(model)} from your latest commits · rewrites itself on new activity`, { size: 10.5, fill: t.faint });
+    text(P + chipW + 10, y1, `${ins.voice ? `${esc(ins.voice)} mode · ` : ""}written by ${esc(model)} from your latest commits · rewrites itself on new activity`, { size: 10.5, fill: t.faint });
     if (when) text(FR, y1, esc(when), { size: 10.5, fill: t.faint, anchor: "end", extra: num });
 
     // Typewriter reveal over up to two wrapped lines, then a blinking cursor.
@@ -559,7 +564,19 @@ function cleanCaption(s) {
   return s;
 }
 
-async function generateCaption(input) {
+// Each take picks a random voice so captions don't settle into one tone. Label is shown on the card.
+const VOICES = [
+  { label: "roast", brief: "a stand-up comic doing a light roast of their coding habits: deadpan, a bit savage, never mean about the person" },
+  { label: "code review", brief: "a brutally honest senior reviewer leaving one comment on their week, dry and passive-aggressive" },
+  { label: "nature doc", brief: "a hushed nature-documentary narrator observing this developer in the wild" },
+  { label: "sportscast", brief: "an over-excited sports commentator calling the highlight of their week" },
+  { label: "patch notes", brief: "self-deprecating release notes, e.g. 'Fixed: ... Known issue: ...'" },
+  { label: "weather", brief: "a TV weather forecast where commits are the weather" },
+  { label: "horoscope", brief: "a smug horoscope that is suspiciously accurate about their commits" },
+  { label: "therapist", brief: "a gently concerned therapist noticing patterns (odd hours, rewrites, abandoned branches)" },
+];
+
+async function generateCaption(input, voice) {
   const res = await fetch(`${LLM_BASE}/chat/completions`, {
     method: "POST",
     signal: AbortSignal.timeout(120_000),
@@ -571,20 +588,25 @@ async function generateCaption(input) {
     },
     body: JSON.stringify({
       model: LLM_MODEL,
-      temperature: 0.9,
+      temperature: 1.0,
       max_tokens: 4000,
       reasoning: { effort: "low", exclude: true },
       messages: [
         {
           role: "system",
           content:
-            "You write the short caption at the bottom of a developer's GitHub profile dashboard. " +
-            "The data is what they did in the last few days: recent commits (message, repo, local time, size), " +
-            "anonymous private work, and recent pull requests. Write a playful, specific, good-natured caption in English " +
-            "about what they have been up to lately, like a friend glancing at their week (what they built or fixed, odd hours, " +
-            "bursts, a merged PR). Private work may only be mentioned vaguely, never guessed at. " +
-            `Rules: one or two short sentences, at most ${INSIGHT_MAX - 40} characters in total, no emoji, no hashtags, no quotes, no line breaks, ` +
-            "do not just restate one number, do not invent facts that are not in the data. Output only the sentence.",
+            "You write the punchline caption at the bottom of a developer's GitHub profile card. Strangers read it, so it must be funny on its own. " +
+            "The data is what this developer did in the last few days: recent commits (message, repo, local time, size), " +
+            "anonymous private work (counts and times only) and recent pull requests. " +
+            `Voice for this take: ${voice.brief}. ` +
+            "Find the single funniest real detail (a 4 AM fix, a commit that deletes more than it adds, rebuilding the same thing twice, " +
+            "a tiny PR to a huge repo, a suspiciously quiet stretch, commit messages that say 'fix' five times) and land a joke on it. " +
+            "Be specific: name the repo or quote a few words of a commit message. Prefer a twist or punchline at the end. " +
+            "Roast the habits, never the person; nothing about appearance, identity or health. " +
+            "Private work may only be referred to vaguely (e.g. 'something secret'), never guessed at. " +
+            `Rules: English, one or two short sentences, at most ${INSIGHT_MAX - 40} characters total, no emoji, no hashtags, ` +
+            "no quotes around the whole thing, no line breaks, do not invent facts that are not in the data, " +
+            "avoid bland summaries like 'busy week' or 'keep it up'. Output only the caption.",
         },
         { role: "user", content: JSON.stringify(input) },
       ],
@@ -593,7 +615,10 @@ async function generateCaption(input) {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${JSON.stringify(json).slice(0, 200)}`);
   const text = cleanCaption(json.choices?.[0]?.message?.content);
-  if (!text) throw new Error(`LLM returned empty content: ${JSON.stringify(json).slice(0, 200)}`);
+  if (!text) {
+    const c = json.choices?.[0];
+    throw new Error(`LLM returned empty content (finish_reason=${c?.finish_reason}, usage=${JSON.stringify(json.usage)}, error=${JSON.stringify(json.error || c?.error || null)})`);
+  }
   return text;
 }
 
@@ -614,11 +639,22 @@ async function resolveInsight(d, commits, user) {
     return cached;
   }
   try {
-    const text = await generateCaption(input);
-    const next = { fingerprint, text, model: LLM_MODEL, generatedAt: new Date().toISOString(), take: (cached?.take || 0) + 1 };
+    const pool = VOICES.filter((v) => v.label !== cached?.voice);
+    const voice = pool[Math.floor(Math.random() * pool.length)];
+    // Free reasoning models sometimes return an empty message; one retry usually succeeds.
+    let text;
+    for (let attempt = 1; attempt <= 2 && !text; attempt++) {
+      try {
+        text = await generateCaption(input, voice);
+      } catch (e) {
+        if (attempt === 2) throw e;
+        console.warn(`caption attempt ${attempt} failed: ${e.message}`);
+      }
+    }
+    const next = { fingerprint, text, voice: voice.label, model: LLM_MODEL, generatedAt: new Date().toISOString(), take: (cached?.take || 0) + 1 };
     await mkdir(OUT_DIR, { recursive: true });
     await writeFile(INSIGHT_FILE, JSON.stringify(next, null, 2) + "\n");
-    console.log(`caption: ${text}`);
+    console.log(`caption [${voice.label}]: ${text}`);
     return next;
   } catch (e) {
     console.warn(`caption generation failed, keeping previous: ${e.message}`);
