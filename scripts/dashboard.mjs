@@ -20,8 +20,12 @@ query ($login: String!, $prs: String!) {
     nodes { ... on PullRequest { repository { nameWithOwner stargazerCount isPrivate } } }
   }
   user(login: $login) {
+    id
+    createdAt
     name
     login
+    starredRepositories { totalCount }
+    repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, REPOSITORY]) { totalCount }
     location
     company
     followers { totalCount }
@@ -45,6 +49,10 @@ query ($login: String!, $prs: String!) {
       totalPullRequestContributions
       totalIssueContributions
       restrictedContributionsCount
+      commitContributionsByRepository(maxRepositories: 100) {
+        contributions { totalCount }
+        repository { name owner { login } isPrivate }
+      }
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
@@ -53,20 +61,68 @@ query ($login: String!, $prs: String!) {
   }
 }`;
 
-async function fetchData() {
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+async function gql(query, variables) {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query: QUERY, variables: { login: LOGIN, prs: `author:${LOGIN} is:pr is:merged -user:${LOGIN}` } }),
+    body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
   if (!res.ok || json.errors) {
     throw new Error(`GraphQL error: ${JSON.stringify(json.errors || json)}`);
   }
-  return { ...json.data.user, prSearch: json.data.search.nodes };
+  return json.data;
 }
 
-function summarize(u) {
+async function fetchData() {
+  const data = await gql(QUERY, { login: LOGIN, prs: `author:${LOGIN} is:pr is:merged -user:${LOGIN}` });
+  return { ...data.user, prSearch: data.search.nodes };
+}
+
+// Default-branch commits authored by the user in the past year, per repo.
+// Used only for aggregate fun facts (time of day, line counts); repo names of private repos are never rendered.
+const HISTORY = `
+query ($owner: String!, $name: String!, $author: ID!, $since: GitTimestamp!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    defaultBranchRef { target { ... on Commit {
+      history(first: 100, after: $after, since: $since, author: { id: $author }) {
+        pageInfo { hasNextPage endCursor }
+        nodes { authoredDate additions deletions }
+      }
+    } } }
+  }
+}`;
+
+async function fetchCommits(user) {
+  const since = new Date(Date.now() - 365 * 864e5).toISOString();
+  const repos = user.contributionsCollection.commitContributionsByRepository.map((c) => c.repository);
+  const out = [];
+  const queue = [...repos];
+  const worker = async () => {
+    for (let r; (r = queue.shift()); ) {
+      let after = null;
+      for (let page = 0; page < 10; page++) {
+        let h;
+        try {
+          const d = await gql(HISTORY, { owner: r.owner.login, name: r.name, author: user.id, since, after });
+          h = d.repository?.defaultBranchRef?.target?.history;
+        } catch (e) {
+          console.warn(`skip ${r.owner.login}/${r.name}: ${e.message.slice(0, 120)}`);
+        }
+        if (!h) break;
+        out.push(...h.nodes);
+        if (!h.pageInfo.hasNextPage) break;
+        after = h.pageInfo.endCursor;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  return out;
+}
+
+function summarize(u, commits) {
   const cc = u.contributionsCollection;
   const days = cc.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
 
@@ -118,8 +174,46 @@ function summarize(u) {
   }
   const notable = [...ext.values()].sort((a, b) => b.stars - a.stars || b.prs - a.prs).slice(0, 4);
 
+  // Fun facts.
+  const hourFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", hourCycle: "h23" });
+  const hours = Array(24).fill(0);
+  for (const c of commits) hours[+hourFmt.format(new Date(c.authoredDate)) % 24]++;
+  const peakHour = hours.indexOf(Math.max(...hours));
+  const night = [22, 23, 0, 1, 2, 3].reduce((s, h) => s + hours[h], 0);
+  const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const byDow = Array(7).fill(0);
+  for (const d of days) byDow[new Date(d.date + "T00:00:00Z").getUTCDay()] += d.contributionCount;
+  const totalC = byDow.reduce((a, b) => a + b, 0) || 1;
+  const best = days.reduce((a, b) => (b.contributionCount > a.contributionCount ? b : a), days[0]);
+  const adds = commits.reduce((s, c) => s + c.additions, 0);
+  const dels = commits.reduce((s, c) => s + c.deletions, 0);
+  const sizes = commits.map((c) => c.additions + c.deletions).sort((a, b) => a - b);
+  const median = sizes.length ? sizes[Math.floor(sizes.length / 2)] : 0;
+  const home = cc.commitContributionsByRepository
+    .filter((c) => !c.repository.isPrivate && c.repository.name.toLowerCase() !== u.login.toLowerCase())
+    .sort((a, b) => b.contributions.totalCount - a.contributions.totalCount)[0];
+  const joined = new Date(u.createdAt);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const facts = [
+    { label: "Peak hour", value: commits.length ? `${String(peakHour).padStart(2, "0")}:00` : "–" },
+    { label: "Night owl · 22–04", value: commits.length ? pct(night / commits.length) : "–" },
+    { label: "Busiest weekday", value: WEEKDAYS[byDow.indexOf(Math.max(...byDow))] },
+    { label: "Weekend share", value: pct((byDow[0] + byDow[6]) / totalC) },
+    { label: "Best day", value: `${best.contributionCount} · ${MONTHS[+best.date.slice(5, 7) - 1]} ${+best.date.slice(8)}` },
+    { label: "Lines changed", value: `<tspan fill="ADD">+${short(adds)}</tspan> −${short(dels)}` , raw: true },
+    { label: "Typical commit", value: `${median} lines` },
+    ...(home ? [{ label: "Home base", value: home.repository.name }] : []),
+    { label: "Contributed to", value: `${u.repositoriesContributedTo.totalCount} repos` },
+    { label: "Stars given", value: fmt(u.starredRepositories.totalCount) },
+    { label: "On GitHub since", value: `${MONTHS[joined.getUTCMonth()]} ${joined.getUTCFullYear()}` },
+  ];
+
   return {
     login: u.login,
+    hours,
+    peakHour,
+    commitCount: commits.length,
+    facts,
     topRepos,
     notable,
     contributions: cc.contributionCalendar.totalContributions,
@@ -185,11 +279,11 @@ function wordmark(x, y, h, letters, six) {
   </g>`;
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
 function render(d, t, updated) {
-  const W = 640, H = 480, P = 22, R = W - P;
-  const LX = P, LR = 314, RX = 338;            // left column [LX, LR], right column [RX, R]
+  const W = 840, H = 480, P = 22;
+  const LX = P, LR = 290;                       // column A: stats
+  const RX = 314, R = 568;                      // column B: repositories
+  const FX = 592, FR = W - P;                   // column C: fun facts
   const font = `font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"`;
   const num = `style="font-variant-numeric: tabular-nums"`;
   const o = [];
@@ -203,9 +297,9 @@ function render(d, t, updated) {
   // Header.
   o.push(wordmark(P, 20, 17, t.mark, t.accent));
   text(P + 64, 33, `@${esc(d.login)}`, { size: 12.5 });
-  text(R, 33, `Updated ${updated}`, { fill: t.faint, anchor: "end" });
-  hline(P, R, 50);
-  o.push(`<line x1="${(LR + RX) / 2}" y1="66" x2="${(LR + RX) / 2}" y2="${H - 22}" stroke="${t.line}"/>`);
+  text(FR, 33, `Updated ${updated}`, { fill: t.faint, anchor: "end" });
+  hline(P, FR, 50);
+  for (const x of [(LR + RX) / 2, (R + FX) / 2]) o.push(`<line x1="${x}" y1="66" x2="${x}" y2="${H - 22}" stroke="${t.line}"/>`);
 
   // ── Left column ──
   text(LX, 76, "Contributions in the past year");
@@ -288,13 +382,39 @@ function render(d, t, updated) {
     text(RX, y + 16, `${r.prs} merged PR${r.prs > 1 ? "s" : ""}`, { size: 10.5, fill: t.faint });
   });
 
+  // ── Fun facts column ──
+  text(FX, 76, "Commit clock");
+  text(FR, 76, `${fmt(d.commitCount)} commits`, { fill: t.faint, anchor: "end" });
+  const cTop = 88, cH = 34, cg = 2;
+  const cbw = (FR - FX - cg * 23) / 24;
+  const hMax = Math.max(1, ...d.hours);
+  d.hours.forEach((v, h) => {
+    const bh = v ? Math.max(2, (v / hMax) * cH) : 1;
+    const x = FX + h * (cbw + cg);
+    o.push(`<rect x="${x.toFixed(2)}" y="${(cTop + cH - bh).toFixed(2)}" width="${cbw.toFixed(2)}" height="${bh.toFixed(2)}" rx="1.5" fill="${h === d.peakHour ? t.accent : t.bar}"><title>${h}:00 · ${v}</title></rect>`);
+  });
+  [0, 6, 12, 18].forEach((h) => text((FX + h * (cbw + cg)).toFixed(2), cTop + cH + 13, String(h).padStart(2, "0"), { size: 9.5, fill: t.faint }));
+  text(FR, cTop + cH + 13, "24", { size: 9.5, fill: t.faint, anchor: "end" });
+  hline(FX, FR, 154);
+
+  text(FX, 176, "Fun facts");
+  const rows = d.facts.slice(0, 10);
+  const rTop = 202, rStep = (H - 32 - rTop) / (rows.length - 1);
+  rows.forEach((f, i) => {
+    const y = rTop + i * rStep;
+    text(FX, y, esc(f.label), { size: 11 });
+    const v = f.raw ? f.value.replace("ADD", t.accent) : esc(clip(f.value, 12, FR - FX - 96));
+    text(FR, y, v, { size: 12, weight: 600, fill: t.text, anchor: "end", extra: num });
+  });
+
   o.push(`</svg>`);
   return o.join("\n");
 }
 
 const user = await fetchData();
 if (!user) throw new Error(`User ${LOGIN} not found`);
-const data = summarize(user);
+const commits = await fetchCommits(user);
+const data = summarize(user, commits);
 const updated = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 await mkdir(OUT_DIR, { recursive: true });
