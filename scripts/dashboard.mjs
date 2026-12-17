@@ -2,12 +2,19 @@
 // Usage: GITHUB_TOKEN=... node scripts/dashboard.mjs [login]
 // No dependencies; requires Node 18+ (global fetch).
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, readFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const LOGIN = process.argv[2] || process.env.DASHBOARD_USER || "hexwarrior6";
 const TOKEN = process.env.GITHUB_TOKEN;
 const TZ = process.env.DASHBOARD_TZ || "Asia/Shanghai";
 const OUT_DIR = process.env.DASHBOARD_OUT || "dashboard";
+// Optional LLM caption (up to two lines) (any OpenAI-compatible endpoint; OpenRouter by default).
+const LLM_KEY = process.env.LLM_API_KEY;
+const LLM_MODEL = process.env.LLM_MODEL || "nvidia/nemotron-3-ultra-550b-a55b:free";
+const LLM_BASE = process.env.LLM_BASE_URL || "https://openrouter.ai/api/v1";
+const INSIGHT_FILE = `${OUT_DIR}/insight.json`;
+const INSIGHT_MAX = 200;
 
 if (!TOKEN) {
   console.error("GITHUB_TOKEN is required");
@@ -15,7 +22,10 @@ if (!TOKEN) {
 }
 
 const QUERY = `
-query ($login: String!, $prs: String!) {
+query ($login: String!, $prs: String!, $recentPrs: String!) {
+  recent: search(query: $recentPrs, type: ISSUE, first: 15) {
+    nodes { ... on PullRequest { title state merged createdAt updatedAt repository { nameWithOwner isPrivate } } }
+  }
   search(query: $prs, type: ISSUE, first: 100) {
     nodes { ... on PullRequest { repository { nameWithOwner stargazerCount isPrivate } } }
   }
@@ -77,8 +87,8 @@ async function gql(query, variables) {
 }
 
 async function fetchData() {
-  const data = await gql(QUERY, { login: LOGIN, prs: `author:${LOGIN} is:pr is:merged -user:${LOGIN}` });
-  return { ...data.user, prSearch: data.search.nodes };
+  const data = await gql(QUERY, { login: LOGIN, prs: `author:${LOGIN} is:pr is:merged -user:${LOGIN}`, recentPrs: `author:${LOGIN} is:pr sort:updated-desc` });
+  return { ...data.user, prSearch: data.search.nodes, recentPrs: data.recent.nodes };
 }
 
 // Default-branch commits authored by the user in the past year, per repo.
@@ -89,7 +99,7 @@ query ($owner: String!, $name: String!, $author: ID!, $since: GitTimestamp!, $af
     defaultBranchRef { target { ... on Commit {
       history(first: 100, after: $after, since: $since, author: { id: $author }) {
         pageInfo { hasNextPage endCursor }
-        nodes { authoredDate additions deletions }
+        nodes { authoredDate additions deletions messageHeadline }
       }
     } } }
   }
@@ -112,7 +122,7 @@ async function fetchCommits(user) {
           console.warn(`skip ${r.owner.login}/${r.name}: ${e.message.slice(0, 120)}`);
         }
         if (!h) break;
-        out.push(...h.nodes);
+        out.push(...h.nodes.map((c) => ({ ...c, repo: `${r.owner.login}/${r.name}`, private: r.isPrivate })));
         if (!h.pageInfo.hasNextPage) break;
         after = h.pageInfo.endCursor;
       }
@@ -266,6 +276,28 @@ function clip(s, size, max) {
   return out.trimEnd() + "…";
 }
 
+// Word-wrap into at most maxLines lines of perLine chars; the last line gets an ellipsis if it overflows.
+function wrapText(s, perLine, maxLines) {
+  const words = s.split(" ");
+  const lines = [];
+  let cur = "";
+  for (let i = 0; i < words.length; i++) {
+    const next = cur ? `${cur} ${words[i]}` : words[i];
+    if (next.length <= perLine) { cur = next; continue; }
+    if (lines.length === maxLines - 1) {
+      let rest = words.slice(i).join(" ");
+      let last = `${cur} ${rest}`.trim();
+      if (last.length > perLine) last = last.slice(0, perLine - 1).replace(/\s+\S*$/, "") + "…";
+      lines.push(last);
+      return lines;
+    }
+    lines.push(cur);
+    cur = words[i];
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
 // Fixed Hex6 wordmark outlines (from Hex6VI assets/marks), drawn at the given height.
 function wordmark(x, y, h, letters, six) {
   const s = h / 300;
@@ -280,7 +312,9 @@ function wordmark(x, y, h, letters, six) {
 }
 
 function render(d, t, updated) {
-  const W = 840, H = 480, P = 22;
+  const W = 840, BODY = 480, P = 22;
+  const capLines = d.insight?.text ? wrapText(d.insight.text, Math.floor((W - 2 * P - 12) / (0.63 * 12)) - 2, 2).length : 0;
+  const H = capLines ? BODY + 39 + capLines * 19 : BODY;
   const LX = P, LR = 290;                       // column A: stats
   const RX = 314, R = 568;                      // column B: repositories
   const FX = 592, FR = W - P;                   // column C: fun facts
@@ -299,7 +333,7 @@ function render(d, t, updated) {
   text(P + 64, 33, `@${esc(d.login)}`, { size: 12.5 });
   text(FR, 33, `Updated ${updated}`, { fill: t.faint, anchor: "end" });
   hline(P, FR, 50);
-  for (const x of [(LR + RX) / 2, (R + FX) / 2]) o.push(`<line x1="${x}" y1="66" x2="${x}" y2="${H - 22}" stroke="${t.line}"/>`);
+  for (const x of [(LR + RX) / 2, (R + FX) / 2]) o.push(`<line x1="${x}" y1="66" x2="${x}" y2="${BODY - 22}" stroke="${t.line}"/>`);
 
   // ── Left column ──
   text(LX, 76, "Contributions in the past year");
@@ -399,7 +433,7 @@ function render(d, t, updated) {
 
   text(FX, 176, "Fun facts");
   const rows = d.facts.slice(0, 10);
-  const rTop = 202, rStep = (H - 32 - rTop) / (rows.length - 1);
+  const rTop = 202, rStep = (BODY - 32 - rTop) / (rows.length - 1);
   rows.forEach((f, i) => {
     const y = rTop + i * rStep;
     text(FX, y, esc(f.label), { size: 11 });
@@ -407,14 +441,179 @@ function render(d, t, updated) {
     text(FR, y, v, { size: 12, weight: 600, fill: t.text, anchor: "end", extra: num });
   });
 
+  // ── LLM caption footer: label row + typewriter line, so it reads as freshly generated ──
+  if (d.insight?.text) {
+    const ins = d.insight;
+    hline(P, FR, BODY - 8);
+    const mono = `font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"`;
+    const y1 = BODY + 13, y2 = BODY + 35;
+
+    // Label chip.
+    const chip = `AI TAKE #${ins.take || 1}`;
+    const chipW = chip.length * 6.0 + 22;
+    o.push(`<rect x="${P}.5" y="${y1 - 10.5}" width="${chipW}" height="15" rx="7.5" fill="none" stroke="${t.accent}"/>`);
+    o.push(`<path d="M${P + 9} ${y1 - 6.5} l1.3 2.7 l2.7 1.3 l-2.7 1.3 l-1.3 2.7 l-1.3 -2.7 l-2.7 -1.3 l2.7 -1.3 z" fill="${t.accent}"/>`);
+    text(P + 16, y1, chip, { size: 9.5, weight: 600, fill: t.accent, extra: `${mono} letter-spacing="0.4"` });
+
+    // Meta: model + when it was rewritten.
+    const model = (ins.model || LLM_MODEL).split("/").pop().replace(/:.*$/, "").replace(/-\d+b(-a\d+b)?$/i, "");
+    const when = ins.generatedAt
+      ? new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+          .format(new Date(ins.generatedAt)).replace(",", "")
+      : "";
+    text(P + chipW + 10, y1, `written by ${esc(model)} from your latest commits · rewrites itself on new activity`, { size: 10.5, fill: t.faint });
+    if (when) text(FR, y1, esc(when), { size: 10.5, fill: t.faint, anchor: "end", extra: num });
+
+    // Typewriter reveal over up to two wrapped lines, then a blinking cursor.
+    // Each clip rect's static width is "fully visible", so renderers without SMIL still show the text.
+    // Each line uses one animation starting at t=0 that holds at 0 until its turn, so nothing flashes.
+    const cw = 0.6 * 12, perLine = Math.floor((FR - P - 12) / (0.63 * 12)) - 2;
+    const lines = wrapText(ins.text, perLine, 2);
+    const step = 0.03, delay = 0.4;
+    const total = delay + lines.reduce((s, ln) => s + (ln.length + 2) * step, 0);
+    const full = FR - P + 20;
+    let start = delay, lastX = P, lastY = y2;
+    lines.forEach((ln, li) => {
+      const y = y2 + li * 19, n = ln.length + 2;
+      const keys = [0], vals = [0];
+      for (let i = 0; i <= n; i++) {
+        keys.push((start + i * step) / total);
+        vals.push(i === n ? full : i * cw);
+      }
+      keys.push(1); vals.push(full);
+      o.push(`<clipPath id="type${li}"><rect x="${P}" y="${y - 13}" width="${full}" height="18"><animate attributeName="width" dur="${total.toFixed(2)}s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="${keys.map((k) => Math.min(1, k).toFixed(4)).join(";")}" values="${vals.map((v) => v.toFixed(1)).join(";")}"/></rect></clipPath>`);
+      const lead = li === 0 ? `<tspan fill="${t.accent}">› </tspan>` : "  ";
+      o.push(`<text x="${P}" y="${y}" font-size="12" fill="${t.text}" ${mono} xml:space="preserve" clip-path="url(#type${li})">${lead}${esc(ln)}</text>`);
+      start += n * step;
+      lastX = P + n * cw + 3;
+      lastY = y;
+    });
+    o.push(`<rect x="${lastX.toFixed(1)}" y="${lastY - 10}" width="6.5" height="12" fill="${t.accent}" opacity="0">` +
+      `<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="${total.toFixed(2)}s" repeatCount="indefinite"/></rect>`);
+  }
+
   o.push(`</svg>`);
   return o.join("\n");
+}
+
+// ── LLM caption ──
+// Only aggregate numbers and public repo names are sent; private commit messages and repo names never leave.
+// Recent activity only: the last 7 days (or the latest 15 commits if the week was quiet).
+// Public commits/PRs are sent with repo name and title; private ones only as anonymous counts.
+function insightInput(d, commits, user) {
+  const local = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const now = Date.now(), week = 7 * 864e5;
+  const sorted = [...commits].sort((a, b) => b.authoredDate.localeCompare(a.authoredDate));
+  let recent = sorted.filter((c) => now - Date.parse(c.authoredDate) < week);
+  if (recent.length < 5) recent = sorted.slice(0, 15);
+  const pub = recent.filter((c) => !c.private).slice(0, 25);
+  const priv = recent.filter((c) => c.private);
+  const span = recent.length ? Math.ceil((now - Date.parse(recent[recent.length - 1].authoredDate)) / 864e5) : 0;
+  const prs = (user.recentPrs || [])
+    .filter((p) => p?.repository && !p.repository.isPrivate && now - Date.parse(p.updatedAt) < 14 * 864e5)
+    .slice(0, 8)
+    .map((p) => ({ repo: p.repository.nameWithOwner, title: p.title, status: p.merged ? "merged" : p.state.toLowerCase(), opened: local.format(new Date(p.createdAt)) }));
+  return {
+    now: local.format(new Date()),
+    windowDays: span,
+    currentStreakDays: d.streak,
+    recentCommits: {
+      total: recent.length,
+      linesAdded: recent.reduce((s, c) => s + c.additions, 0),
+      linesDeleted: recent.reduce((s, c) => s + c.deletions, 0),
+      public: pub.map((c) => ({ repo: c.repo, message: c.messageHeadline, when: local.format(new Date(c.authoredDate)), lines: `+${c.additions}/-${c.deletions}` })),
+      privateWork: priv.length
+        ? { commits: priv.length, repos: new Set(priv.map((c) => c.repo)).size, times: priv.slice(0, 15).map((c) => local.format(new Date(c.authoredDate))) }
+        : null,
+    },
+    recentPullRequests: prs,
+  };
+}
+
+function cleanCaption(s) {
+  s = String(s || "")
+    .replace(/<think>[\s\S]*?<\/think>/g, "")
+    .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
+    .trim();
+  if (s.length > INSIGHT_MAX) s = s.slice(0, INSIGHT_MAX - 1).replace(/\s+\S*$/, "") + "…";
+  return s;
+}
+
+async function generateCaption(input) {
+  const res = await fetch(`${LLM_BASE}/chat/completions`, {
+    method: "POST",
+    signal: AbortSignal.timeout(120_000),
+    headers: {
+      Authorization: `Bearer ${LLM_KEY}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": `https://github.com/${LOGIN}`,
+      "X-Title": `${LOGIN} profile dashboard`,
+    },
+    body: JSON.stringify({
+      model: LLM_MODEL,
+      temperature: 0.9,
+      max_tokens: 4000,
+      reasoning: { effort: "low", exclude: true },
+      messages: [
+        {
+          role: "system",
+          content:
+            "You write the short caption at the bottom of a developer's GitHub profile dashboard. " +
+            "The data is what they did in the last few days: recent commits (message, repo, local time, size), " +
+            "anonymous private work, and recent pull requests. Write a playful, specific, good-natured caption in English " +
+            "about what they have been up to lately, like a friend glancing at their week (what they built or fixed, odd hours, " +
+            "bursts, a merged PR). Private work may only be mentioned vaguely, never guessed at. " +
+            `Rules: one or two short sentences, at most ${INSIGHT_MAX - 40} characters in total, no emoji, no hashtags, no quotes, no line breaks, ` +
+            "do not just restate one number, do not invent facts that are not in the data. Output only the sentence.",
+        },
+        { role: "user", content: JSON.stringify(input) },
+      ],
+    }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${JSON.stringify(json).slice(0, 200)}`);
+  const text = cleanCaption(json.choices?.[0]?.message?.content);
+  if (!text) throw new Error(`LLM returned empty content: ${JSON.stringify(json).slice(0, 200)}`);
+  return text;
+}
+
+// Regenerate only when the underlying data changed; on any failure keep the previous caption.
+async function resolveInsight(d, commits, user) {
+  const input = insightInput(d, commits, user);
+  // Fingerprint ignores the clock so the caption only changes when the activity itself changes.
+  const { now: _now, windowDays: _w, ...stable } = input;
+  const fingerprint = createHash("sha256").update(JSON.stringify(stable)).digest("hex").slice(0, 16);
+  if (process.env.DASHBOARD_DEBUG) console.log(JSON.stringify(input, null, 2));
+  let cached = null;
+  try {
+    cached = JSON.parse(await readFile(INSIGHT_FILE, "utf8"));
+  } catch {}
+  if (cached?.text && cached.fingerprint === fingerprint) return cached;
+  if (!LLM_KEY) {
+    console.log("LLM_API_KEY not set; keeping previous caption");
+    return cached;
+  }
+  try {
+    const text = await generateCaption(input);
+    const next = { fingerprint, text, model: LLM_MODEL, generatedAt: new Date().toISOString(), take: (cached?.take || 0) + 1 };
+    await mkdir(OUT_DIR, { recursive: true });
+    await writeFile(INSIGHT_FILE, JSON.stringify(next, null, 2) + "\n");
+    console.log(`caption: ${text}`);
+    return next;
+  } catch (e) {
+    console.warn(`caption generation failed, keeping previous: ${e.message}`);
+    return cached;
+  }
 }
 
 const user = await fetchData();
 if (!user) throw new Error(`User ${LOGIN} not found`);
 const commits = await fetchCommits(user);
 const data = summarize(user, commits);
+data.insight = await resolveInsight(data, commits, user);
 const updated = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 await mkdir(OUT_DIR, { recursive: true });

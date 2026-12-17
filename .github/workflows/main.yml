@@ -21,6 +21,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
           DASHBOARD_TZ: Asia/Shanghai
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: nvidia/nemotron-3-ultra-550b-a55b:free
       - name: Commit if changed
         run: |
           git add dashboard
