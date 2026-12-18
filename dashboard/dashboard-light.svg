@@ -15,15 +15,15 @@
 <line x1="302" y1="66" x2="302" y2="458" stroke="#E3DFD5"/>
 <line x1="580" y1="66" x2="580" y2="458" stroke="#E3DFD5"/>
 <text x="22" y="76" font-size="11" font-weight="400" fill="#3A4652" text-anchor="start" >Contributions in the past year</text>
-<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,244</text>
-<text x="22" y="136" font-size="11" font-weight="400" fill="#8A929A" text-anchor="start" >124 active days</text>
+<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,245</text>
+<text x="22" y="136" font-size="11" font-weight="400" fill="#8A929A" text-anchor="start" >125 active days</text>
 <text x="290" y="84" font-size="11" font-weight="400" fill="#3A4652" text-anchor="end" >Current streak</text>
-<text x="290" y="102" font-size="16.5" font-weight="400" fill="#080B0C" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">2<tspan font-size="11" font-family="system-ui, sans-serif" fill="#8A929A"> d</tspan></text>
+<text x="290" y="102" font-size="16.5" font-weight="400" fill="#080B0C" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">3<tspan font-size="11" font-family="system-ui, sans-serif" fill="#8A929A"> d</tspan></text>
 <text x="290" y="118" font-size="11" font-weight="400" fill="#3A4652" text-anchor="end" >Longest streak</text>
 <text x="290" y="136" font-size="16.5" font-weight="400" fill="#080B0C" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">19<tspan font-size="11" font-family="system-ui, sans-serif" fill="#8A929A"> d</tspan></text>
 <line x1="22" y1="154" x2="290" y2="154" stroke="#E3DFD5"/>
 <text x="22" y="176" font-size="11" font-weight="400" fill="#3A4652" text-anchor="start" >Commits</text>
-<text x="22" y="196" font-size="18.5" font-weight="400" fill="#080B0C" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,075</text>
+<text x="22" y="196" font-size="18.5" font-weight="400" fill="#080B0C" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,076</text>
 <line x1="111.33333333333333" y1="165" x2="111.33333333333333" y2="196" stroke="#E3DFD5"/>
 <text x="123.33333333333333" y="176" font-size="11" font-weight="400" fill="#3A4652" text-anchor="start" >Pull requests</text>
 <text x="123.33333333333333" y="196" font-size="18.5" font-weight="400" fill="#080B0C" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">122</text>
@@ -62,7 +62,7 @@
 <text x="235.63" y="353" font-size="9.5" font-weight="400" fill="#8A929A" text-anchor="middle" >O</text>
 <rect x="249.50" y="302.91" width="17.75" height="37.09" rx="2" fill="#D9D4C8"><title>2026-11: 224</title></rect>
 <text x="258.38" y="353" font-size="9.5" font-weight="400" fill="#8A929A" text-anchor="middle" >N</text>
-<rect x="272.25" y="296.29" width="17.75" height="43.71" rx="2" fill="#FF6A2B"><title>2026-12: 264</title></rect>
+<rect x="272.25" y="296.13" width="17.75" height="43.87" rx="2" fill="#FF6A2B"><title>2026-12: 265</title></rect>
 <text x="281.13" y="353" font-size="9.5" font-weight="400" fill="#8A929A" text-anchor="middle" >D</text>
 <line x1="22" y1="374" x2="290" y2="374" stroke="#E3DFD5"/>
 <text x="22" y="396" font-size="11" font-weight="400" fill="#3A4652" text-anchor="start" >Top languages · public repos</text>
@@ -114,13 +114,13 @@
 <text x="568" y="419" font-size="11.5" font-weight="400" fill="#080B0C" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 3</text>
 <text x="314" y="435" font-size="10.5" font-weight="400" fill="#8A929A" text-anchor="start" >1 merged PR</text>
 <text x="592" y="76" font-size="11" font-weight="400" fill="#3A4652" text-anchor="start" >Commit clock</text>
-<text x="818" y="76" font-size="11" font-weight="400" fill="#8A929A" text-anchor="end" >1,052 commits</text>
+<text x="818" y="76" font-size="11" font-weight="400" fill="#8A929A" text-anchor="end" >1,053 commits</text>
 <rect x="592.00" y="93.08" width="7.50" height="28.92" rx="1.5" fill="#D9D4C8"><title>0:00 · 74</title></rect>
 <rect x="601.50" y="88.00" width="7.50" height="34.00" rx="1.5" fill="#FF6A2B"><title>1:00 · 87</title></rect>
 <rect x="611.00" y="90.74" width="7.50" height="31.26" rx="1.5" fill="#D9D4C8"><title>2:00 · 80</title></rect>
 <rect x="620.50" y="99.33" width="7.50" height="22.67" rx="1.5" fill="#D9D4C8"><title>3:00 · 58</title></rect>
 <rect x="630.00" y="98.55" width="7.50" height="23.45" rx="1.5" fill="#D9D4C8"><title>4:00 · 60</title></rect>
-<rect x="639.50" y="109.10" width="7.50" height="12.90" rx="1.5" fill="#D9D4C8"><title>5:00 · 33</title></rect>
+<rect x="639.50" y="108.71" width="7.50" height="13.29" rx="1.5" fill="#D9D4C8"><title>5:00 · 34</title></rect>
 <rect x="649.00" y="111.45" width="7.50" height="10.55" rx="1.5" fill="#D9D4C8"><title>6:00 · 27</title></rect>
 <rect x="658.50" y="116.14" width="7.50" height="5.86" rx="1.5" fill="#D9D4C8"><title>7:00 · 15</title></rect>
 <rect x="668.00" y="118.87" width="7.50" height="3.13" rx="1.5" fill="#D9D4C8"><title>8:00 · 8</title></rect>
@@ -179,12 +179,12 @@
 <line x1="22" y1="472" x2="818" y2="472" stroke="#E3DFD5"/>
 <rect x="22.5" y="482.5" width="82" height="15" rx="7.5" fill="none" stroke="#FF6A2B"/>
 <path d="M31 485.7 l1.3 2.7 l2.7 1.3 l-2.7 1.3 l-1.3 2.7 l-1.3 -2.7 l-2.7 -1.3 l2.7 -1.3 z" fill="#FF6A2B"/>
-<text x="38" y="493" font-size="9.5" font-weight="600" fill="#FF6A2B" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.4">AI TAKE #3</text>
-<text x="114" y="493" font-size="10.5" font-weight="400" fill="#8A929A" text-anchor="start" >code review mode · written by nemotron-3-ultra from your latest commits · rewrites itself on new activity</text>
-<text x="818" y="493" font-size="10.5" font-weight="400" fill="#8A929A" text-anchor="end" style="font-variant-numeric: tabular-nums">2026-12-19 04:10</text>
-<clipPath id="type0"><rect x="22" y="502" width="816" height="18"><animate attributeName="width" dur="4.03s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.0993;0.1067;0.1141;0.1216;0.1290;0.1365;0.1439;0.1514;0.1588;0.1663;0.1737;0.1811;0.1886;0.1960;0.2035;0.2109;0.2184;0.2258;0.2333;0.2407;0.2481;0.2556;0.2630;0.2705;0.2779;0.2854;0.2928;0.3002;0.3077;0.3151;0.3226;0.3300;0.3375;0.3449;0.3524;0.3598;0.3672;0.3747;0.3821;0.3896;0.3970;0.4045;0.4119;0.4194;0.4268;0.4342;0.4417;0.4491;0.4566;0.4640;0.4715;0.4789;0.4864;0.4938;0.5012;0.5087;0.5161;0.5236;0.5310;0.5385;0.5459;0.5533;0.5608;0.5682;0.5757;0.5831;0.5906;0.5980;0.6055;0.6129;0.6203;0.6278;0.6352;0.6427;0.6501;0.6576;0.6650;0.6725;0.6799;0.6873;0.6948;0.7022;0.7097;0.7171;0.7246;0.7320;0.7395;0.7469;0.7543;0.7618;0.7692;0.7767;0.7841;0.7916;0.7990;0.8065;0.8139;0.8213;0.8288;0.8362;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;698.4;705.6;816.0;816.0"/></rect></clipPath>
-<text x="22" y="515" font-size="12" fill="#080B0C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type0)"><tspan fill="#FF6A2B">› </tspan>Five commits to hexwarrior6/hexwarrior6 before 6:15 AM — all to style the card that rats out your</text>
-<clipPath id="type1"><rect x="22" y="521" width="816" height="18"><animate attributeName="width" dur="4.03s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.8362;0.8437;0.8511;0.8586;0.8660;0.8734;0.8809;0.8883;0.8958;0.9032;0.9107;0.9181;0.9256;0.9330;0.9404;0.9479;0.9553;0.9628;0.9702;0.9777;0.9851;0.9926;1.0000;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;816.0;816.0"/></rect></clipPath>
-<text x="22" y="534" font-size="12" fill="#080B0C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type1)">  3:33 AM private work</text>
-<rect x="183.4" y="524" width="6.5" height="12" fill="#FF6A2B" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="4.03s" repeatCount="indefinite"/></rect>
+<text x="38" y="493" font-size="9.5" font-weight="600" fill="#FF6A2B" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.4">AI TAKE #4</text>
+<text x="114" y="493" font-size="10.5" font-weight="400" fill="#8A929A" text-anchor="start" >sportscast mode · written by nemotron-3-ultra from your latest commits · rewrites itself on new activity</text>
+<text x="818" y="493" font-size="10.5" font-weight="400" fill="#8A929A" text-anchor="end" style="font-variant-numeric: tabular-nums">2026-12-19 07:57</text>
+<clipPath id="type0"><rect x="22" y="502" width="816" height="18"><animate attributeName="width" dur="6.25s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.0640;0.0688;0.0736;0.0784;0.0832;0.0880;0.0928;0.0976;0.1024;0.1072;0.1120;0.1168;0.1216;0.1264;0.1312;0.1360;0.1408;0.1456;0.1504;0.1552;0.1600;0.1648;0.1696;0.1744;0.1792;0.1840;0.1888;0.1936;0.1984;0.2032;0.2080;0.2128;0.2176;0.2224;0.2272;0.2320;0.2368;0.2416;0.2464;0.2512;0.2560;0.2608;0.2656;0.2704;0.2752;0.2800;0.2848;0.2896;0.2944;0.2992;0.3040;0.3088;0.3136;0.3184;0.3232;0.3280;0.3328;0.3376;0.3424;0.3472;0.3520;0.3568;0.3616;0.3664;0.3712;0.3760;0.3808;0.3856;0.3904;0.3952;0.4000;0.4048;0.4096;0.4144;0.4192;0.4240;0.4288;0.4336;0.4384;0.4432;0.4480;0.4528;0.4576;0.4624;0.4672;0.4720;0.4768;0.4816;0.4864;0.4912;0.4960;0.5008;0.5056;0.5104;0.5152;0.5200;0.5248;0.5296;0.5344;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;698.4;816.0;816.0"/></rect></clipPath>
+<text x="22" y="515" font-size="12" fill="#080B0C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type0)"><tspan fill="#FF6A2B">› </tspan>AND HERE COMES THE PROFILE DASHBOARD COMMIT SPRINT — FIVE PUSHES BETWEEN 5:34 AND 6:14 AM FRIDAY</text>
+<clipPath id="type1"><rect x="22" y="521" width="816" height="18"><animate attributeName="width" dur="6.25s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.5344;0.5392;0.5440;0.5488;0.5536;0.5584;0.5632;0.5680;0.5728;0.5776;0.5824;0.5872;0.5920;0.5968;0.6016;0.6064;0.6112;0.6160;0.6208;0.6256;0.6304;0.6352;0.6400;0.6448;0.6496;0.6544;0.6592;0.6640;0.6688;0.6736;0.6784;0.6832;0.6880;0.6928;0.6976;0.7024;0.7072;0.7120;0.7168;0.7216;0.7264;0.7312;0.7360;0.7408;0.7456;0.7504;0.7552;0.7600;0.7648;0.7696;0.7744;0.7792;0.7840;0.7888;0.7936;0.7984;0.8032;0.8080;0.8128;0.8176;0.8224;0.8272;0.8320;0.8368;0.8416;0.8464;0.8512;0.8560;0.8608;0.8656;0.8704;0.8752;0.8800;0.8848;0.8896;0.8944;0.8992;0.9040;0.9088;0.9136;0.9184;0.9232;0.9280;0.9328;0.9376;0.9424;0.9472;0.9520;0.9568;0.9616;0.9664;0.9712;0.9760;0.9808;0.9856;0.9904;0.9952;1.0000;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;816.0;816.0"/></rect></clipPath>
+<text x="22" y="534" font-size="12" fill="#080B0C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type1)">  ADDING ROTATING CAPTION VOICES AND A TYPEWRITER FOOTER TO THE VERY CARD ROASTING THEM RIGHT NOW</text>
+<rect x="723.4" y="524" width="6.5" height="12" fill="#FF6A2B" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="6.25s" repeatCount="indefinite"/></rect>
 </svg>
