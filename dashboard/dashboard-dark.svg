@@ -15,7 +15,7 @@
 <line x1="302" y1="66" x2="302" y2="458" stroke="#1E262C"/>
 <line x1="580" y1="66" x2="580" y2="458" stroke="#1E262C"/>
 <text x="22" y="76" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Contributions in the past year</text>
-<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,266</text>
+<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,267</text>
 <text x="22" y="136" font-size="11" font-weight="400" fill="#5B6670" text-anchor="start" >127 active days</text>
 <text x="290" y="84" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="end" >Current streak</text>
 <text x="290" y="102" font-size="16.5" font-weight="400" fill="#F7F5EF" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">5<tspan font-size="11" font-family="system-ui, sans-serif" fill="#5B6670"> d</tspan></text>
@@ -23,7 +23,7 @@
 <text x="290" y="136" font-size="16.5" font-weight="400" fill="#F7F5EF" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">19<tspan font-size="11" font-family="system-ui, sans-serif" fill="#5B6670"> d</tspan></text>
 <line x1="22" y1="154" x2="290" y2="154" stroke="#1E262C"/>
 <text x="22" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Commits</text>
-<text x="22" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,092</text>
+<text x="22" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,093</text>
 <line x1="111.33333333333333" y1="165" x2="111.33333333333333" y2="196" stroke="#1E262C"/>
 <text x="123.33333333333333" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Pull requests</text>
 <text x="123.33333333333333" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">124</text>
@@ -62,7 +62,7 @@
 <text x="235.63" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >O</text>
 <rect x="249.50" y="302.91" width="17.75" height="37.09" rx="2" fill="#2A333B"><title>2026-11: 224</title></rect>
 <text x="258.38" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >N</text>
-<rect x="272.25" y="292.65" width="17.75" height="47.35" rx="2" fill="#FF6A2B"><title>2026-12: 286</title></rect>
+<rect x="272.25" y="292.48" width="17.75" height="47.52" rx="2" fill="#FF6A2B"><title>2026-12: 287</title></rect>
 <text x="281.13" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >D</text>
 <line x1="22" y1="374" x2="290" y2="374" stroke="#1E262C"/>
 <text x="22" y="396" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Top languages · public repos</text>
@@ -103,9 +103,9 @@
 <text x="568" y="278" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >merged PRs</text>
 <text x="314" y="302" font-size="12.5" font-weight="600" fill="#F7F5EF" text-anchor="start" ><tspan fill="#8A96A0" font-weight="400">pingdotgg/</tspan>t3code</text>
 <text x="568" y="302" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 107k</text>
-<text x="314" y="318" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >1 merged PR</text>
+<text x="314" y="318" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >2 merged PRs</text>
 <text x="314" y="341" font-size="12.5" font-weight="600" fill="#F7F5EF" text-anchor="start" ><tspan fill="#8A96A0" font-weight="400">vorssaint/</tspan>vorssaint-utils</text>
-<text x="568" y="341" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 39.4k</text>
+<text x="568" y="341" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 39.5k</text>
 <text x="314" y="357" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >2 merged PRs</text>
 <text x="314" y="380" font-size="12.5" font-weight="600" fill="#F7F5EF" text-anchor="start" ><tspan fill="#8A96A0" font-weight="400">modelscope/</tspan>modelscope-clas…</text>
 <text x="568" y="380" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 1.5k</text>
@@ -114,7 +114,7 @@
 <text x="568" y="419" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 3</text>
 <text x="314" y="435" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >1 merged PR</text>
 <text x="592" y="76" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Commit clock</text>
-<text x="818" y="76" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >1,069 commits</text>
+<text x="818" y="76" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >1,070 commits</text>
 <rect x="592.00" y="93.41" width="7.50" height="28.59" rx="1.5" fill="#2A333B"><title>0:00 · 74</title></rect>
 <rect x="601.50" y="88.00" width="7.50" height="34.00" rx="1.5" fill="#FF6A2B"><title>1:00 · 88</title></rect>
 <rect x="611.00" y="91.09" width="7.50" height="30.91" rx="1.5" fill="#2A333B"><title>2:00 · 80</title></rect>
@@ -131,7 +131,7 @@
 <rect x="715.50" y="113.50" width="7.50" height="8.50" rx="1.5" fill="#2A333B"><title>13:00 · 22</title></rect>
 <rect x="725.00" y="99.98" width="7.50" height="22.02" rx="1.5" fill="#2A333B"><title>14:00 · 57</title></rect>
 <rect x="734.50" y="105.00" width="7.50" height="17.00" rx="1.5" fill="#2A333B"><title>15:00 · 44</title></rect>
-<rect x="744.00" y="108.48" width="7.50" height="13.52" rx="1.5" fill="#2A333B"><title>16:00 · 35</title></rect>
+<rect x="744.00" y="108.09" width="7.50" height="13.91" rx="1.5" fill="#2A333B"><title>16:00 · 36</title></rect>
 <rect x="753.50" y="103.84" width="7.50" height="18.16" rx="1.5" fill="#2A333B"><title>17:00 · 47</title></rect>
 <rect x="763.00" y="107.70" width="7.50" height="14.30" rx="1.5" fill="#2A333B"><title>18:00 · 37</title></rect>
 <rect x="772.50" y="88.77" width="7.50" height="33.23" rx="1.5" fill="#2A333B"><title>19:00 · 86</title></rect>
