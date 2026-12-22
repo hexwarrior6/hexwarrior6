@@ -1,8 +1,8 @@
 {
-  "fingerprint": "44fb76e97d975792",
-  "text": "Here our subject tends their secret garden at 5:39 AM Sunday, planting seven commits in a single minute before breakfast.",
-  "voice": "nature doc",
+  "fingerprint": "124d03e26150680e",
+  "text": "Five commits between 5:34–6:14 AM building a profile card that roasts your 5 AM commits",
+  "voice": "therapist",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "generatedAt": "2026-12-22T04:29:12.808Z",
-  "take": 7
+  "generatedAt": "2026-12-22T12:12:00.026Z",
+  "take": 8
 }
