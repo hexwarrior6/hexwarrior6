@@ -1,8 +1,8 @@
 {
-  "fingerprint": "70e83d2b10199220",
-  "text": "Two pipeline rebuilds in 54 minutes and a 4 AM Sunday commit marathon—your agents cross-examine faster than you sleep.",
-  "voice": "code review",
+  "fingerprint": "5c2edeafd6ec13e9",
+  "text": "You built an AI caption generator for your profile at 6 AM, then spent 5:39 AM x5 doing something secret — the machine roasting you is the feature you shipped.",
+  "voice": "horoscope",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "generatedAt": "2026-12-22T19:41:57.027Z",
-  "take": 9
+  "generatedAt": "2026-12-23T11:53:44.315Z",
+  "take": 10
 }
