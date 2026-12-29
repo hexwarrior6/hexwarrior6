@@ -589,8 +589,8 @@ async function generateCaption(input, voice) {
     body: JSON.stringify({
       model: LLM_MODEL,
       temperature: 1.0,
-      max_tokens: 4000,
-      reasoning: { effort: "low", exclude: true },
+      max_tokens: 128,
+      reasoning: { enabled: false },
       messages: [
         {
           role: "system",
