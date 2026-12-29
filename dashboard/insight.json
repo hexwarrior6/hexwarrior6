@@ -1,8 +1,8 @@
 {
-  "fingerprint": "7d6e26d5967480f4",
-  "text": "Built a whole app, then realized the dashboard had already switched to Nemotron 3.5 Lightning three minutes earlier.",
-  "voice": "patch notes",
+  "fingerprint": "bf4bb8ca06449f1d",
+  "text": "They rebuilt the same mailingo dashboard caption feature twice in three hours and nobody noticed.",
+  "voice": "sportscast",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2026-12-29T19:22:44.162Z",
-  "take": 11
+  "generatedAt": "2026-12-29T21:31:50.423Z",
+  "take": 12
 }
