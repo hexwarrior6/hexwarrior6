@@ -1,8 +1,8 @@
 {
-  "fingerprint": "bf4bb8ca06449f1d",
-  "text": "They rebuilt the same mailingo dashboard caption feature twice in three hours and nobody noticed.",
-  "voice": "sportscast",
+  "fingerprint": "c8240d0bbe366235",
+  "text": "Dropped dashboard headings at 3 AM, then switched captions to Nemotron just to debug the new font size.",
+  "voice": "roast",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2026-12-29T21:31:50.423Z",
-  "take": 12
+  "generatedAt": "2026-12-29T22:01:48.024Z",
+  "take": 13
 }
