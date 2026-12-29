@@ -15,7 +15,7 @@
 <line x1="302" y1="66" x2="302" y2="458" stroke="#1E262C"/>
 <line x1="580" y1="66" x2="580" y2="458" stroke="#1E262C"/>
 <text x="22" y="76" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Contributions in the past year</text>
-<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,325</text>
+<text x="20" y="118" font-size="46" font-weight="400" fill="#FF6A2B" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,326</text>
 <text x="22" y="136" font-size="11" font-weight="400" fill="#5B6670" text-anchor="start" >135 active days</text>
 <text x="290" y="84" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="end" >Current streak</text>
 <text x="290" y="102" font-size="16.5" font-weight="400" fill="#F7F5EF" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">5<tspan font-size="11" font-family="system-ui, sans-serif" fill="#5B6670"> d</tspan></text>
@@ -23,7 +23,7 @@
 <text x="290" y="136" font-size="16.5" font-weight="400" fill="#F7F5EF" text-anchor="end" font-family="'Hex6 Sans', system-ui, sans-serif">19<tspan font-size="11" font-family="system-ui, sans-serif" fill="#5B6670"> d</tspan></text>
 <line x1="22" y1="154" x2="290" y2="154" stroke="#1E262C"/>
 <text x="22" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Commits</text>
-<text x="22" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,138</text>
+<text x="22" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">1,139</text>
 <line x1="111.33333333333333" y1="165" x2="111.33333333333333" y2="196" stroke="#1E262C"/>
 <text x="123.33333333333333" y="176" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Pull requests</text>
 <text x="123.33333333333333" y="196" font-size="18.5" font-weight="400" fill="#F7F5EF" text-anchor="start" font-family="'Hex6 Sans', system-ui, sans-serif">132</text>
@@ -44,33 +44,33 @@
 <text x="30.88" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >J</text>
 <rect x="44.75" y="338.00" width="17.75" height="2.00" rx="2" fill="#2A333B"><title>2026-02: 1</title></rect>
 <text x="53.63" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >F</text>
-<rect x="67.50" y="331.45" width="17.75" height="8.55" rx="2" fill="#2A333B"><title>2026-03: 59</title></rect>
+<rect x="67.50" y="331.47" width="17.75" height="8.53" rx="2" fill="#2A333B"><title>2026-03: 59</title></rect>
 <text x="76.38" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >M</text>
-<rect x="90.25" y="325.94" width="17.75" height="14.06" rx="2" fill="#2A333B"><title>2026-04: 97</title></rect>
+<rect x="90.25" y="325.98" width="17.75" height="14.02" rx="2" fill="#2A333B"><title>2026-04: 97</title></rect>
 <text x="99.13" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >A</text>
-<rect x="113.00" y="336.38" width="17.75" height="3.62" rx="2" fill="#2A333B"><title>2026-05: 25</title></rect>
+<rect x="113.00" y="336.39" width="17.75" height="3.61" rx="2" fill="#2A333B"><title>2026-05: 25</title></rect>
 <text x="121.88" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >M</text>
 <rect x="135.75" y="338.00" width="17.75" height="2.00" rx="2" fill="#2A333B"><title>2026-06: 1</title></rect>
 <text x="144.63" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >J</text>
-<rect x="158.50" y="334.78" width="17.75" height="5.22" rx="2" fill="#2A333B"><title>2026-07: 36</title></rect>
+<rect x="158.50" y="334.80" width="17.75" height="5.20" rx="2" fill="#2A333B"><title>2026-07: 36</title></rect>
 <text x="167.38" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >J</text>
-<rect x="181.25" y="331.01" width="17.75" height="8.99" rx="2" fill="#2A333B"><title>2026-08: 62</title></rect>
+<rect x="181.25" y="331.04" width="17.75" height="8.96" rx="2" fill="#2A333B"><title>2026-08: 62</title></rect>
 <text x="190.13" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >A</text>
-<rect x="204.00" y="316.67" width="17.75" height="23.33" rx="2" fill="#2A333B"><title>2026-09: 161</title></rect>
+<rect x="204.00" y="316.73" width="17.75" height="23.27" rx="2" fill="#2A333B"><title>2026-09: 161</title></rect>
 <text x="212.88" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >S</text>
-<rect x="226.75" y="296.23" width="17.75" height="43.77" rx="2" fill="#2A333B"><title>2026-10: 302</title></rect>
+<rect x="226.75" y="296.36" width="17.75" height="43.64" rx="2" fill="#2A333B"><title>2026-10: 302</title></rect>
 <text x="235.63" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >O</text>
-<rect x="249.50" y="307.54" width="17.75" height="32.46" rx="2" fill="#2A333B"><title>2026-11: 224</title></rect>
+<rect x="249.50" y="307.63" width="17.75" height="32.37" rx="2" fill="#2A333B"><title>2026-11: 224</title></rect>
 <text x="258.38" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >N</text>
-<rect x="272.25" y="290.00" width="17.75" height="50.00" rx="2" fill="#FF6A2B"><title>2026-12: 345</title></rect>
+<rect x="272.25" y="290.00" width="17.75" height="50.00" rx="2" fill="#FF6A2B"><title>2026-12: 346</title></rect>
 <text x="281.13" y="353" font-size="9.5" font-weight="400" fill="#5B6670" text-anchor="middle" >D</text>
 <line x1="22" y1="374" x2="290" y2="374" stroke="#1E262C"/>
 <text x="22" y="396" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Top languages · public repos</text>
 <clipPath id="bar"><rect x="22" y="406" width="268" height="6" rx="3"/></clipPath><g clip-path="url(#bar)">
-<rect x="22.00" y="406" width="141.50" height="6" fill="#FF6A2B"/>
-<rect x="163.50" y="406" width="32.50" height="6" fill="#F7F5EF"/>
-<rect x="196.00" y="406" width="29.80" height="6" fill="#8A96A0"/>
-<rect x="225.80" y="406" width="64.20" height="6" fill="#4E5B67"/>
+<rect x="22.00" y="406" width="141.49" height="6" fill="#FF6A2B"/>
+<rect x="163.49" y="406" width="32.50" height="6" fill="#F7F5EF"/>
+<rect x="195.99" y="406" width="29.80" height="6" fill="#8A96A0"/>
+<rect x="225.79" y="406" width="64.21" height="6" fill="#4E5B67"/>
 </g>
 <rect x="22" y="425" width="7" height="7" rx="1.5" fill="#FF6A2B"/>
 <text x="34" y="432" font-size="11" font-weight="400" fill="#F7F5EF" text-anchor="start" >TypeScript</text>
@@ -114,11 +114,11 @@
 <text x="568" y="419" font-size="11.5" font-weight="400" fill="#F7F5EF" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan fill="#FF6A2B" font-size="10.5">★</tspan> 3</text>
 <text x="314" y="435" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >1 merged PR</text>
 <text x="592" y="76" font-size="11" font-weight="400" fill="#8A96A0" text-anchor="start" >Commit clock</text>
-<text x="818" y="76" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >1,112 commits</text>
+<text x="818" y="76" font-size="11" font-weight="400" fill="#5B6670" text-anchor="end" >1,113 commits</text>
 <rect x="592.00" y="91.78" width="7.50" height="30.22" rx="1.5" fill="#2A333B"><title>0:00 · 80</title></rect>
 <rect x="601.50" y="88.76" width="7.50" height="33.24" rx="1.5" fill="#2A333B"><title>1:00 · 88</title></rect>
 <rect x="611.00" y="91.02" width="7.50" height="30.98" rx="1.5" fill="#2A333B"><title>2:00 · 82</title></rect>
-<rect x="620.50" y="99.33" width="7.50" height="22.67" rx="1.5" fill="#2A333B"><title>3:00 · 60</title></rect>
+<rect x="620.50" y="98.96" width="7.50" height="23.04" rx="1.5" fill="#2A333B"><title>3:00 · 61</title></rect>
 <rect x="630.00" y="97.44" width="7.50" height="24.56" rx="1.5" fill="#2A333B"><title>4:00 · 65</title></rect>
 <rect x="639.50" y="105.00" width="7.50" height="17.00" rx="1.5" fill="#2A333B"><title>5:00 · 45</title></rect>
 <rect x="649.00" y="111.80" width="7.50" height="10.20" rx="1.5" fill="#2A333B"><title>6:00 · 27</title></rect>
@@ -179,12 +179,12 @@
 <line x1="22" y1="472" x2="818" y2="472" stroke="#1E262C"/>
 <rect x="22.5" y="482.5" width="88" height="15" rx="7.5" fill="none" stroke="#FF6A2B"/>
 <path d="M31 485.7 l1.3 2.7 l2.7 1.3 l-2.7 1.3 l-1.3 2.7 l-1.3 -2.7 l-2.7 -1.3 l2.7 -1.3 z" fill="#FF6A2B"/>
-<text x="38" y="493" font-size="9.5" font-weight="600" fill="#FF6A2B" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.4">AI TAKE #10</text>
-<text x="120" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >horoscope mode · written by nemotron-3-ultra from your latest commits · rewrites itself on new activity</text>
-<text x="818" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="end" style="font-variant-numeric: tabular-nums">2026-12-23 19:53</text>
-<clipPath id="type0"><rect x="22" y="502" width="816" height="18"><animate attributeName="width" dur="5.26s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.0760;0.0817;0.0875;0.0932;0.0989;0.1046;0.1103;0.1160;0.1217;0.1274;0.1331;0.1388;0.1445;0.1502;0.1559;0.1616;0.1673;0.1730;0.1787;0.1844;0.1901;0.1958;0.2015;0.2072;0.2129;0.2186;0.2243;0.2300;0.2357;0.2414;0.2471;0.2529;0.2586;0.2643;0.2700;0.2757;0.2814;0.2871;0.2928;0.2985;0.3042;0.3099;0.3156;0.3213;0.3270;0.3327;0.3384;0.3441;0.3498;0.3555;0.3612;0.3669;0.3726;0.3783;0.3840;0.3897;0.3954;0.4011;0.4068;0.4125;0.4183;0.4240;0.4297;0.4354;0.4411;0.4468;0.4525;0.4582;0.4639;0.4696;0.4753;0.4810;0.4867;0.4924;0.4981;0.5038;0.5095;0.5152;0.5209;0.5266;0.5323;0.5380;0.5437;0.5494;0.5551;0.5608;0.5665;0.5722;0.5779;0.5837;0.5894;0.5951;0.6008;0.6065;0.6122;0.6179;0.6236;0.6293;0.6350;0.6407;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;698.4;705.6;816.0;816.0"/></rect></clipPath>
-<text x="22" y="515" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type0)"><tspan fill="#FF6A2B">› </tspan>You built an AI caption generator for your profile at 6 AM, then spent 5:39 AM x5 doing something</text>
-<clipPath id="type1"><rect x="22" y="521" width="816" height="18"><animate attributeName="width" dur="5.26s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.6407;0.6464;0.6521;0.6578;0.6635;0.6692;0.6749;0.6806;0.6863;0.6920;0.6977;0.7034;0.7091;0.7148;0.7205;0.7262;0.7319;0.7376;0.7433;0.7490;0.7548;0.7605;0.7662;0.7719;0.7776;0.7833;0.7890;0.7947;0.8004;0.8061;0.8118;0.8175;0.8232;0.8289;0.8346;0.8403;0.8460;0.8517;0.8574;0.8631;0.8688;0.8745;0.8802;0.8859;0.8916;0.8973;0.9030;0.9087;0.9144;0.9202;0.9259;0.9316;0.9373;0.9430;0.9487;0.9544;0.9601;0.9658;0.9715;0.9772;0.9829;0.9886;0.9943;1.0000;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;816.0;816.0"/></rect></clipPath>
-<text x="22" y="534" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type1)">  secret — the machine roasting you is the feature you shipped.</text>
-<rect x="478.6" y="524" width="6.5" height="12" fill="#FF6A2B" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="5.26s" repeatCount="indefinite"/></rect>
+<text x="38" y="493" font-size="9.5" font-weight="600" fill="#FF6A2B" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="0.4">AI TAKE #11</text>
+<text x="120" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="start" >patch notes mode · written by nemotron-3.5-lightning from your latest commits · rewrites itself on new activity</text>
+<text x="818" y="493" font-size="10.5" font-weight="400" fill="#5B6670" text-anchor="end" style="font-variant-numeric: tabular-nums">2026-12-30 03:22</text>
+<clipPath id="type0"><rect x="22" y="502" width="816" height="18"><animate attributeName="width" dur="3.97s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.1008;0.1083;0.1159;0.1234;0.1310;0.1385;0.1461;0.1537;0.1612;0.1688;0.1763;0.1839;0.1914;0.1990;0.2065;0.2141;0.2217;0.2292;0.2368;0.2443;0.2519;0.2594;0.2670;0.2746;0.2821;0.2897;0.2972;0.3048;0.3123;0.3199;0.3275;0.3350;0.3426;0.3501;0.3577;0.3652;0.3728;0.3804;0.3879;0.3955;0.4030;0.4106;0.4181;0.4257;0.4332;0.4408;0.4484;0.4559;0.4635;0.4710;0.4786;0.4861;0.4937;0.5013;0.5088;0.5164;0.5239;0.5315;0.5390;0.5466;0.5542;0.5617;0.5693;0.5768;0.5844;0.5919;0.5995;0.6071;0.6146;0.6222;0.6297;0.6373;0.6448;0.6524;0.6599;0.6675;0.6751;0.6826;0.6902;0.6977;0.7053;0.7128;0.7204;0.7280;0.7355;0.7431;0.7506;0.7582;0.7657;0.7733;0.7809;0.7884;0.7960;0.8035;0.8111;0.8186;0.8262;0.8338;0.8413;0.8489;0.8564;0.8640;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;129.6;136.8;144.0;151.2;158.4;165.6;172.8;180.0;187.2;194.4;201.6;208.8;216.0;223.2;230.4;237.6;244.8;252.0;259.2;266.4;273.6;280.8;288.0;295.2;302.4;309.6;316.8;324.0;331.2;338.4;345.6;352.8;360.0;367.2;374.4;381.6;388.8;396.0;403.2;410.4;417.6;424.8;432.0;439.2;446.4;453.6;460.8;468.0;475.2;482.4;489.6;496.8;504.0;511.2;518.4;525.6;532.8;540.0;547.2;554.4;561.6;568.8;576.0;583.2;590.4;597.6;604.8;612.0;619.2;626.4;633.6;640.8;648.0;655.2;662.4;669.6;676.8;684.0;691.2;698.4;705.6;712.8;720.0;816.0;816.0"/></rect></clipPath>
+<text x="22" y="515" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type0)"><tspan fill="#FF6A2B">› </tspan>Built a whole app, then realized the dashboard had already switched to Nemotron 3.5 Lightning three</text>
+<clipPath id="type1"><rect x="22" y="521" width="816" height="18"><animate attributeName="width" dur="3.97s" begin="0s" fill="freeze" calcMode="discrete" keyTimes="0.0000;0.8640;0.8715;0.8791;0.8866;0.8942;0.9018;0.9093;0.9169;0.9244;0.9320;0.9395;0.9471;0.9547;0.9622;0.9698;0.9773;0.9849;0.9924;1.0000;1.0000" values="0.0;0.0;7.2;14.4;21.6;28.8;36.0;43.2;50.4;57.6;64.8;72.0;79.2;86.4;93.6;100.8;108.0;115.2;122.4;816.0;816.0"/></rect></clipPath>
+<text x="22" y="534" font-size="12" fill="#F7F5EF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve" clip-path="url(#type1)">  minutes earlier.</text>
+<rect x="154.6" y="524" width="6.5" height="12" fill="#FF6A2B" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="3.97s" repeatCount="indefinite"/></rect>
 </svg>

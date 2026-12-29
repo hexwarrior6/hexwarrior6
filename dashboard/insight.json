@@ -1,8 +1,8 @@
 {
-  "fingerprint": "5c2edeafd6ec13e9",
-  "text": "You built an AI caption generator for your profile at 6 AM, then spent 5:39 AM x5 doing something secret — the machine roasting you is the feature you shipped.",
-  "voice": "horoscope",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "generatedAt": "2026-12-23T11:53:44.315Z",
-  "take": 10
+  "fingerprint": "7d6e26d5967480f4",
+  "text": "Built a whole app, then realized the dashboard had already switched to Nemotron 3.5 Lightning three minutes earlier.",
+  "voice": "patch notes",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "generatedAt": "2026-12-29T19:22:44.162Z",
+  "take": 11
 }
