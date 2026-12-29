@@ -314,10 +314,11 @@ const FACT_ICONS = {
   "On GitHub since": '<path d="M4 20V5M4 5h13l-2.5 4L17 13H4"/>',
 };
 
-function render(d, t, updated) {
+function render(d, t) {
   const W = 840, BODY = 480, P = 22;
   const capLines = d.insight?.text ? wrapText(d.insight.text, Math.floor((W - 2 * P - 12) / (0.63 * 12)) - 2, 2).length : 0;
-  const H = capLines ? BODY + 39 + capLines * 19 : BODY;
+  const TRIM = 44; // the panel sits right under the profile, so it has no heading row of its own
+  const H = (capLines ? BODY + 39 + capLines * 19 : BODY) - TRIM;
   const LX = P, LR = 290;                       // column A: stats
   const RX = 314, R = 568;                      // column B: repositories
   const FX = 592, FR = W - P;                   // column C: fun facts
@@ -333,9 +334,7 @@ function render(d, t, updated) {
   o.push(`<defs><style>@font-face{font-family:"Hex6 Sans";src:url(data:font/woff2;base64,${HEX6_SANS}) format("woff2");font-weight:400}</style></defs>`);
   // The static profile above this panel supplies the top corners and wordmark.
   o.push(`<path d="M.5 0V${H - 12.5}q0 12 12 12h${W - 25}q12 0 12 -12V0" fill="${t.bg}" stroke="${t.line}"/>`);
-  text(P, 33, "GITHUB ACTIVITY", { size: 12, weight: 600, fill: t.text, extra: 'letter-spacing="1.2"' });
-  text(FR, 33, `Updated ${updated}`, { fill: t.faint, anchor: "end" });
-  hline(P, FR, 50);
+  o.push(`<g transform="translate(0 -${TRIM})">`);
   for (const x of [(LR + RX) / 2, (R + FX) / 2]) o.push(`<line x1="${x}" y1="66" x2="${x}" y2="${BODY - 22}" stroke="${t.line}"/>`);
 
   // ── Left column ──
@@ -497,7 +496,7 @@ function render(d, t, updated) {
       `<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="${total.toFixed(2)}s" repeatCount="indefinite"/></rect>`);
   }
 
-  o.push(`</svg>`);
+  o.push(`</g></svg>`);
   return o.join("\n");
 }
 
@@ -650,11 +649,10 @@ if (!user) throw new Error(`User ${LOGIN} not found`);
 const commits = await fetchCommits(user);
 const data = summarize(user, commits);
 data.insight = await resolveInsight(data, commits, user);
-const updated = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 await mkdir(OUT_DIR, { recursive: true });
 for (const [name, theme] of Object.entries(THEMES)) {
   const file = `${OUT_DIR}/dashboard-${name}.svg`;
-  await writeFile(file, render(data, theme, updated) + "\n");
+  await writeFile(file, render(data, theme) + "\n");
   console.log(`wrote ${file}`);
 }
