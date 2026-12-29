@@ -14,7 +14,7 @@ const TZ = process.env.DASHBOARD_TZ || "Asia/Shanghai";
 const OUT_DIR = process.env.DASHBOARD_OUT || "dashboard";
 // Optional LLM caption (up to two lines) (any OpenAI-compatible endpoint; OpenRouter by default).
 const LLM_KEY = process.env.LLM_API_KEY;
-const LLM_MODEL = process.env.LLM_MODEL || "nvidia/nemotron-3-ultra-550b-a55b:free";
+const LLM_MODEL = process.env.LLM_MODEL || "nvidia/nemotron-3.5-lightning:free";
 const LLM_BASE = process.env.LLM_BASE_URL || "https://openrouter.ai/api/v1";
 const INSIGHT_FILE = `${OUT_DIR}/insight.json`;
 const INSIGHT_MAX = 200;
@@ -622,7 +622,7 @@ async function generateCaption(input, voice) {
   return text;
 }
 
-// Regenerate only when the underlying data changed; on any failure keep the previous caption.
+// Regenerate when the underlying data or model changes; on any failure keep the previous caption.
 async function resolveInsight(d, commits, user) {
   const input = insightInput(d, commits, user);
   // Fingerprint ignores the clock so the caption only changes when the activity itself changes.
@@ -633,7 +633,7 @@ async function resolveInsight(d, commits, user) {
   try {
     cached = JSON.parse(await readFile(INSIGHT_FILE, "utf8"));
   } catch {}
-  if (cached?.text && cached.fingerprint === fingerprint) return cached;
+  if (cached?.text && cached.fingerprint === fingerprint && cached.model === LLM_MODEL) return cached;
   if (!LLM_KEY) {
     console.log("LLM_API_KEY not set; keeping previous caption");
     return cached;
