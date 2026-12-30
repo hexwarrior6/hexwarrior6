@@ -1,8 +1,8 @@
 {
-  "fingerprint": "c8240d0bbe366235",
-  "text": "Dropped dashboard headings at 3 AM, then switched captions to Nemotron just to debug the new font size.",
-  "voice": "roast",
+  "fingerprint": "b10e59b6caeac56a",
+  "text": "Replaced every other day's code at 3 AM, now wondering why nothing compiles",
+  "voice": "sportscast",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2026-12-29T22:01:48.024Z",
-  "take": 13
+  "generatedAt": "2026-12-30T12:21:58.730Z",
+  "take": 14
 }
