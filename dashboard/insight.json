@@ -1,8 +1,8 @@
 {
-  "fingerprint": "cfad11fe3a7afd5b",
-  "text": "Committed at 4 AM: '+2/-2' just to disable reasoning on dashboard captions",
-  "voice": "weather",
+  "fingerprint": "28d6ddd7fbaf67e9",
+  "text": "I see you pushed the same 'add Muse Code as a managed app' PR to cc-switch twice in one day—are you testing duplicate detection or just restless?",
+  "voice": "therapist",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2026-12-31T00:45:04.816Z",
-  "take": 16
+  "generatedAt": "2026-12-31T07:29:24.538Z",
+  "take": 17
 }
