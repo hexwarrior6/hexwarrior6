@@ -1,8 +1,8 @@
 {
-  "fingerprint": "5aa41fcd550da79a",
-  "text": "A 4 AM break‑fix on mpv-island that adds optional Thumbfast correction and deletes only one line.",
-  "voice": "horoscope",
+  "fingerprint": "cfad11fe3a7afd5b",
+  "text": "Committed at 4 AM: '+2/-2' just to disable reasoning on dashboard captions",
+  "voice": "weather",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2026-12-30T19:57:01.470Z",
-  "take": 15
+  "generatedAt": "2026-12-31T00:45:04.816Z",
+  "take": 16
 }
