@@ -1,8 +1,8 @@
 {
-  "fingerprint": "28d6ddd7fbaf67e9",
-  "text": "I see you pushed the same 'add Muse Code as a managed app' PR to cc-switch twice in one day—are you testing duplicate detection or just restless?",
-  "voice": "therapist",
+  "fingerprint": "4eb225e75bfe35a9",
+  "text": "Small commits that delete more than they add, silently polishing the same dashboard twice in one night.",
+  "voice": "nature doc",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2026-12-31T07:29:24.538Z",
-  "take": 17
+  "generatedAt": "2026-12-31T15:49:04.671Z",
+  "take": 18
 }
