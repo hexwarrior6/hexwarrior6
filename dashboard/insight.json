@@ -1,8 +1,8 @@
 {
-  "fingerprint": "a49ecb2d19952c97",
-  "text": "Hex is clearly broke: \"Tighten the profile header, add Planly screens and refresh the tool row\" (+129/-137) and \"Disable reasoning for short dashboard captions\" (+2/-2) deleted more than they added.…",
-  "voice": "roast",
+  "fingerprint": "c15ecf40a2f185e7",
+  "text": "Rewriting the same bilingual README 7 times already in January? At this rate, you'll have a PhD in localization before the app ships.",
+  "voice": "therapist",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2027-01-02T07:16:56.689Z",
-  "take": 24
+  "generatedAt": "2027-01-02T14:53:08.219Z",
+  "take": 25
 }
