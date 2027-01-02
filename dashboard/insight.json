@@ -1,8 +1,8 @@
 {
-  "fingerprint": "ef2184146e8bdd0e",
-  "text": "Rebuilt the same dashboard twice in one day.",
-  "voice": "weather",
+  "fingerprint": "a49ecb2d19952c97",
+  "text": "Hex is clearly broke: \"Tighten the profile header, add Planly screens and refresh the tool row\" (+129/-137) and \"Disable reasoning for short dashboard captions\" (+2/-2) deleted more than they added.…",
+  "voice": "roast",
   "model": "nvidia/nemotron-3.5-lightning:free",
-  "generatedAt": "2027-01-02T00:19:00.761Z",
-  "take": 23
+  "generatedAt": "2027-01-02T07:16:56.689Z",
+  "take": 24
 }
